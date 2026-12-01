@@ -1,0 +1,2 @@
+chip	binary	seed	timeout	start	end	wall_s	exit
+stock	conv_with_input_dilation_and_rot180-baremetal	1	2000000000	1795462417	1795843882	381465	0

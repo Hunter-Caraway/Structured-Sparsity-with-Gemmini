@@ -74,5 +74,23 @@ Approvals (user, 2026-11-17): yosys in its own server conda env; Nangate45 + sky
 - area.txt: top Gemmini logic 1547317.212 um^2 (sequential 447176.058), flops 98889, cells 996536, SRAM blackbox bits 2621440 (mem_ext 4x 4096x128 = 2097152; mem_0_ext 2x 512x512 = 524288), SRAM area not included in logic area. Biggest modules (area.txt, nested, not additive): ExecuteController 552401.4 (36457 ff), MeshWithDelays 527970.4, Mesh 478912.3, Scratchpad 471715.1 (39150 ff), PE_256/Tile x256 386581.0, LoopConv 332434.0, AccumulatorScale 177389.3, MacUnit x256 142456.8.
 - 145118 failure: yosys.log:308 plusarg_reader not part of design (ReservationStation); 145438 fixed that.
 
+## Bank-split chips (2026-11-23)
+- Configs: nm24 = `GemminiNMRocketConfig`, nm48 = `GemminiNM48RocketConfig`, nm816 = `GemminiNM816RocketConfig` (`worklogs/nm816-config.md:8,18`).
+  Server gen-collateral mtimes 2026-11-23 14:39 / 14:43 / 14:48 (`ls -ld --time-style=full-iso`), i.e. the bank-split rebuild.
+- Sim-count guard (`area_remote.sh`, "sim count changed"): compares sim count at launch (`synth_area.sh`) with the count a few
+  seconds-minutes later, before yosys starts (sv2v runs in between). Records that the box load matched when the run began;
+  it does not guard correctness of the result. Left unchanged: window is short; if it aborts falsely, relaunch.
+- Launched one at a time (11 sims, MemAvailable 30.8 GB):
+| Run | Config | Status |
+|---|---|---|
+| 20261123-151810-GemminiNMRocketConfig-nangate45-area | nm24 | running (launched 15:18) |
+| 20261123-151810-GemminiNMRocketConfig-nangate45-area | nm24 | DONE (server STATUS; yosys_wall_s=30125, run.info); fetched 2026-12-01 to `area/runs/`, sha256sum -c OK |
+| 20261201-150231-GemminiNM48RocketConfig-nangate45-area | nm48 | running (launched 2026-12-01 15:02, nohup setsid, 0 sims on box) |
+
+## nm24 result (2026-12-01)
+`parse_area.py --compare runs/20261117-145438-GemminiRocketConfig-nangate45-area runs/20261123-151810-GemminiNMRocketConfig-nangate45-area` rc 0, from the two area.txt files:
+logic 1547317.2 -> 1645040.6 um^2 (+6.32%), flops 98889 -> 111643 (+12.90%), cells 996536 -> 1036310, SRAM bits 2621440 both.
+ExecuteController 552401.4 -> 634422.2; LoopMatmul 52718.3 -> 67982.4; new LoopMatmulLdIdx 1430.8 (`runs/20261123-151810-GemminiNMRocketConfig-nangate45-area/area.txt`).
+
 ## RESUME HERE
-Done: area run 145438 fetched, verified, parsed (above). Next: coordinator decides area runs for nm24/nm48 and compare with `parse_area.py --compare`.
+Running: nm48 area run `~/area/runs/20261201-150231-GemminiNM48RocketConfig-nangate45-area` (server, launched 2026-12-01 15:02). Next: wait STATUS DONE, `fetch_area.sh`, `parse_area.py --compare` (stock, nm24, nm48). nm816 area not launched (user decision).

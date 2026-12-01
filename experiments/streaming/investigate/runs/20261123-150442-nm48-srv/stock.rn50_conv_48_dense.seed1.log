@@ -1,0 +1,19 @@
+(set -o pipefail &&  /home/ai-user/chipyard/sims/verilator/simulator-chipyard.harness-GemminiRocketConfig +permissive +dramsim +dramsim_ini_dir=/home/ai-user/chipyard/generators/testchipip/src/main/resources/dramsim2_ini +max-cycles=150000000  +verilator+seed+1 +loadmem=/home/ai-user/sinv/runs/20261123-150442-nm48-srv/bin/rn50_conv_48_dense-baremetal  +permissive-off /home/ai-user/sinv/runs/20261123-150442-nm48-srv/bin/rn50_conv_48_dense-baremetal </dev/null)
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 15363' or larger
+[UART] UART0 is here (stdin/stdout).
+== Loading device model file '/home/ai-user/chipyard/generators/testchipip/src/main/resources/dramsim2_ini/DDR3_micron_64M_8B_x4_sg15.ini' == 
+== Loading system model file '/home/ai-user/chipyard/generators/testchipip/src/main/resources/dramsim2_ini/system.ini' == 
+===== MemorySystem 0 =====
+CH. 0 TOTAL_STORAGE : 4096MB | 1 Ranks | 16 Devices per rank
+DRAMSim2 Clock Frequency =666666666Hz, CPU Clock Frequency=500000000Hz
+sbench: layer=rn50_conv M=196 K=2304 N=256 pattern=4:8 build=dense-only run_mask=3 TI=8 TJ=4 data_seed=20261113
+poison reaches all of C (50176 values)
+berkeley      total     662874  cpu_issue_done     662872 | ex_active=563166 rdma_active=534473 wdma_active=30834 load_active=399733 store_active=27926 rs_full=597982 loop_matmul_active=661403 rdma_bytes=11261184
+berkeley check: hash 0x0e2e27811b7c117c expected 0x0e2e27811b7c117c, sampled rows 8/8 -> verified
+berkeley overhead (untimed): poison 16931  evict_l2 353198  check 469556 cycles
+dense_stream  total     739045  cpu_issue_done     738439 | ex_active=485539 rdma_active=295355 wdma_active=12979 load_active=172934 store_active=6933 rs_full=676078 loop_matmul_active=76387 rdma_bytes=11943936
+dense_stream check: hash 0x0e2e27811b7c117c expected 0x0e2e27811b7c117c, sampled rows 8/8 -> verified
+dense_stream overhead (untimed): poison 16964  evict_l2 368293  check 454793 cycles
+sbench end cycle 3929239
+sbench passed (2 of 2 runs verified)
+- /home/ai-user/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

@@ -1,0 +1,145 @@
+verify_all.py --mode run  2026-12-01 15:01  project: /home/hunter/gemmini-sparsity
+128 logs (6 extra) of chips nm816, stock; run-flow.sh chips: stock, nm24, nm48, nm816
+
+I. integrity: SHA256SUMS of the run folders
+  PASS  20261123-151155-nm816-srv: all 256 files match SHA256SUMS (not listed, written after it: driver.out)
+  PASS  extra log 20261113-160015-fixb-srv/stock.fair_perf_dense_only.seed1.log: matches its folder's SHA256SUMS
+  PASS  extra log 20261113-160015-fixb-srv/stock.berkeley_dense_perf.seed1.log: matches its folder's SHA256SUMS
+  PASS  extra log 20261113-160015-fixb-srv/stock.fair_perf_dense_only.seed2.log: matches its folder's SHA256SUMS
+  PASS  extra log 20261113-160015-fixb-srv/stock.berkeley_dense_perf.seed2.log: matches its folder's SHA256SUMS
+  PASS  extra log 20261113-160015-fixb-srv/stock.fair_perf_dense_only.seed3.log: matches its folder's SHA256SUMS
+  PASS  extra log 20261113-160015-fixb-srv/stock.berkeley_dense_perf.seed3.log: matches its folder's SHA256SUMS
+
+S. simulators: run.info sim lines, the chip's run-flow.sh config, the config named in every log
+  PASS  nm816: 20261123-151155-nm816-srv/run.info sim.nm816=GemminiNM816RocketConfig sha256=747d6cb122ec911e5cad74f1f0eba0b890442899b843baa6883ccdaff215c061
+  PASS  nm816: all 116 log(s) from 20261123-151155-nm816-srv name GemminiNM816RocketConfig
+  PASS  nm816: one simulator build for all 116 log(s)
+  PASS  stock: 20261123-151155-nm816-srv/run.info sim.stock=GemminiRocketConfig sha256=84c2264ab08524b8e6b6f822b53ebb8613e381219e5ccb8144ad9cc9543b75e4
+  PASS  stock: all 6 log(s) from 20261123-151155-nm816-srv name GemminiRocketConfig
+  PASS  stock: 20261113-160015-fixb-srv/run.info sim.stock=GemminiRocketConfig sha256=84c2264ab08524b8e6b6f822b53ebb8613e381219e5ccb8144ad9cc9543b75e4
+  PASS  stock: all 6 log(s) from 20261113-160015-fixb-srv name GemminiRocketConfig
+  PASS  stock: one simulator build for all 12 log(s)
+
+J. jobs: jobs.tsv vs logs, exit status, parse_fixa.py
+  PASS  20261123-151155-nm816-srv: 122 jobs.tsv rows and 122 logs match one to one
+  PASS  20261123-151155-nm816-srv: 88 jobs exited 0, 32 NEG jobs exited non-zero on their expected assert text, 2 known Berkeley failure(s) (nm816 gemmini_counter, nm816 global_average; berkeley-issues.md, not counted)
+  PASS  20261123-151155-nm816-srv: parse_fixa.py rc 0
+  PASS  extra log 20261113-160015-fixb-srv/stock.fair_perf_dense_only.seed1.log: exit 0 in its folder's jobs.tsv
+  PASS  extra log 20261113-160015-fixb-srv/stock.berkeley_dense_perf.seed1.log: exit 0 in its folder's jobs.tsv
+  PASS  extra log 20261113-160015-fixb-srv/stock.fair_perf_dense_only.seed2.log: exit 0 in its folder's jobs.tsv
+  PASS  extra log 20261113-160015-fixb-srv/stock.berkeley_dense_perf.seed2.log: exit 0 in its folder's jobs.tsv
+  PASS  extra log 20261113-160015-fixb-srv/stock.fair_perf_dense_only.seed3.log: exit 0 in its folder's jobs.tsv
+  PASS  extra log 20261113-160015-fixb-srv/stock.berkeley_dense_perf.seed3.log: exit 0 in its folder's jobs.tsv
+
+V. streaming bench logs: every variant verified
+  PASS  20261123-151155-nm816-srv/nm816.bert_ffn1_816_fixa.seed1.log: 1/1 variants verified (sparse_fixa), pattern 8:16, hash == ref/bert_ffn1_816.json
+  PASS  20261123-151155-nm816-srv/nm816.bert_ffn1_816_full.seed1.log: 3/3 variants verified (berkeley, dense_stream, sparse_stream), pattern 8:16, hash == ref/bert_ffn1_816.json
+  PASS  20261123-151155-nm816-srv/nm816.bert_ffn1_816_loop.seed1.log: 1/1 variants verified (sparse_loop), pattern 8:16, hash == ref/bert_ffn1_816.json
+  PASS  20261123-151155-nm816-srv/nm816.bert_ffn2_816_fixa.seed1.log: 1/1 variants verified (sparse_fixa), pattern 8:16, hash == ref/bert_ffn2_816.json
+  PASS  20261123-151155-nm816-srv/nm816.bert_ffn2_816_full.seed1.log: 3/3 variants verified (berkeley, dense_stream, sparse_stream), pattern 8:16, hash == ref/bert_ffn2_816.json
+  PASS  20261123-151155-nm816-srv/nm816.bert_ffn2_816_loop.seed1.log: 1/1 variants verified (sparse_loop), pattern 8:16, hash == ref/bert_ffn2_816.json
+  PASS  20261123-151155-nm816-srv/nm816.bert_qkv_816_fixa.seed1.log: 1/1 variants verified (sparse_fixa), pattern 8:16, hash == ref/bert_qkv_816.json
+  PASS  20261123-151155-nm816-srv/nm816.bert_qkv_816_full.seed1.log: 3/3 variants verified (berkeley, dense_stream, sparse_stream), pattern 8:16, hash == ref/bert_qkv_816.json
+  PASS  20261123-151155-nm816-srv/nm816.bert_qkv_816_loop.seed1.log: 1/1 variants verified (sparse_loop), pattern 8:16, hash == ref/bert_qkv_816.json
+  PASS  20261123-151155-nm816-srv/nm816.edge_816_fixa.seed1.log: 1/1 variants verified (sparse_fixa), pattern 8:16, hash == ref/edge_816.json
+  PASS  20261123-151155-nm816-srv/nm816.edge_816_full.seed1.log: 3/3 variants verified (berkeley, dense_stream, sparse_stream), pattern 8:16, hash == ref/edge_816.json
+  PASS  20261123-151155-nm816-srv/nm816.edge_816_loop.seed1.log: 1/1 variants verified (sparse_loop), pattern 8:16, hash == ref/edge_816.json
+  PASS  20261123-151155-nm816-srv/nm816.rn50_conv_816_fixa.seed1.log: 1/1 variants verified (sparse_fixa), pattern 8:16, hash == ref/rn50_conv_816.json
+  PASS  20261123-151155-nm816-srv/nm816.rn50_conv_816_full.seed1.log: 3/3 variants verified (berkeley, dense_stream, sparse_stream), pattern 8:16, hash == ref/rn50_conv_816.json
+  PASS  20261123-151155-nm816-srv/nm816.rn50_conv_816_loop.seed1.log: 1/1 variants verified (sparse_loop), pattern 8:16, hash == ref/rn50_conv_816.json
+  PASS  20261123-151155-nm816-srv/nm816.small_816_fixa.seed1.log: 1/1 variants verified (sparse_fixa), pattern 8:16, hash == ref/small_816.json
+  PASS  20261123-151155-nm816-srv/nm816.small_816_full.seed1.log: 3/3 variants verified (berkeley, dense_stream, sparse_stream), pattern 8:16, hash == ref/small_816.json
+  PASS  20261123-151155-nm816-srv/nm816.small_816_loop.seed1.log: 1/1 variants verified (sparse_loop), pattern 8:16, hash == ref/small_816.json
+  PASS  20261123-151155-nm816-srv/stock.bert_ffn1_816_dense.seed1.log: 2/2 variants verified (berkeley, dense_stream), pattern 8:16, hash == ref/bert_ffn1_816.json
+  PASS  20261123-151155-nm816-srv/stock.bert_ffn2_816_dense.seed1.log: 2/2 variants verified (berkeley, dense_stream), pattern 8:16, hash == ref/bert_ffn2_816.json
+  PASS  20261123-151155-nm816-srv/stock.bert_qkv_816_dense.seed1.log: 2/2 variants verified (berkeley, dense_stream), pattern 8:16, hash == ref/bert_qkv_816.json
+  PASS  20261123-151155-nm816-srv/stock.edge_816_dense.seed1.log: 2/2 variants verified (berkeley, dense_stream), pattern 8:16, hash == ref/edge_816.json
+  PASS  20261123-151155-nm816-srv/stock.rn50_conv_816_dense.seed1.log: 2/2 variants verified (berkeley, dense_stream), pattern 8:16, hash == ref/rn50_conv_816.json
+  PASS  20261123-151155-nm816-srv/stock.small_816_dense.seed1.log: 2/2 variants verified (berkeley, dense_stream), pattern 8:16, hash == ref/small_816.json
+  INFO  bert_ffn1 nm816 berkeley: total 1,437,556, stock berkeley 1,438,634 -> 1.001x (nm816.bert_ffn1_816_full.seed1.log)
+  INFO  bert_ffn1 nm816 dense_stream: total 1,827,868, stock berkeley 1,438,634 -> 0.787x (nm816.bert_ffn1_816_full.seed1.log)
+  INFO  bert_ffn1 nm816 sparse_fixa: total 1,846,222, stock berkeley 1,438,634 -> 0.779x (nm816.bert_ffn1_816_fixa.seed1.log)
+  INFO  bert_ffn1 nm816 sparse_loop: total 1,255,403, stock berkeley 1,438,634 -> 1.146x (nm816.bert_ffn1_816_loop.seed1.log)
+  INFO  bert_ffn1 nm816 sparse_stream: total 2,957,278, stock berkeley 1,438,634 -> 0.486x (nm816.bert_ffn1_816_full.seed1.log)
+  INFO  bert_ffn1 stock berkeley: total 1,438,634, stock berkeley 1,438,634 -> 1.000x (stock.bert_ffn1_816_dense.seed1.log)
+  INFO  bert_ffn1 stock dense_stream: total 1,826,835, stock berkeley 1,438,634 -> 0.788x (stock.bert_ffn1_816_dense.seed1.log)
+  INFO  bert_ffn2 nm816 berkeley: total 1,760,052, stock berkeley 1,764,325 -> 1.002x (nm816.bert_ffn2_816_full.seed1.log)
+  INFO  bert_ffn2 nm816 dense_stream: total 1,761,289, stock berkeley 1,764,325 -> 1.002x (nm816.bert_ffn2_816_full.seed1.log)
+  INFO  bert_ffn2 nm816 sparse_fixa: total 1,786,227, stock berkeley 1,764,325 -> 0.988x (nm816.bert_ffn2_816_fixa.seed1.log)
+  INFO  bert_ffn2 nm816 sparse_loop: total 1,312,056, stock berkeley 1,764,325 -> 1.345x (nm816.bert_ffn2_816_loop.seed1.log)
+  INFO  bert_ffn2 nm816 sparse_stream: total 2,909,066, stock berkeley 1,764,325 -> 0.606x (nm816.bert_ffn2_816_full.seed1.log)
+  INFO  bert_ffn2 stock berkeley: total 1,764,325, stock berkeley 1,764,325 -> 1.000x (stock.bert_ffn2_816_dense.seed1.log)
+  INFO  bert_ffn2 stock dense_stream: total 1,763,894, stock berkeley 1,764,325 -> 1.000x (stock.bert_ffn2_816_dense.seed1.log)
+  INFO  bert_qkv nm816 berkeley: total 317,049, stock berkeley 316,156 -> 0.997x (nm816.bert_qkv_816_full.seed1.log)
+  INFO  bert_qkv nm816 dense_stream: total 461,860, stock berkeley 316,156 -> 0.685x (nm816.bert_qkv_816_full.seed1.log)
+  INFO  bert_qkv nm816 sparse_fixa: total 465,076, stock berkeley 316,156 -> 0.680x (nm816.bert_qkv_816_fixa.seed1.log)
+  INFO  bert_qkv nm816 sparse_loop: total 291,054, stock berkeley 316,156 -> 1.086x (nm816.bert_qkv_816_loop.seed1.log)
+  INFO  bert_qkv nm816 sparse_stream: total 749,964, stock berkeley 316,156 -> 0.422x (nm816.bert_qkv_816_full.seed1.log)
+  INFO  bert_qkv stock berkeley: total 316,156, stock berkeley 316,156 -> 1.000x (stock.bert_qkv_816_dense.seed1.log)
+  INFO  bert_qkv stock dense_stream: total 461,244, stock berkeley 316,156 -> 0.685x (stock.bert_qkv_816_dense.seed1.log)
+  INFO  edge nm816 berkeley: total 4,267, stock berkeley 4,274 -> 1.002x (nm816.edge_816_full.seed1.log)
+  INFO  edge nm816 dense_stream: total 4,884, stock berkeley 4,274 -> 0.875x (nm816.edge_816_full.seed1.log)
+  INFO  edge nm816 sparse_fixa: total 5,699, stock berkeley 4,274 -> 0.750x (nm816.edge_816_fixa.seed1.log)
+  INFO  edge nm816 sparse_loop: total 4,205, stock berkeley 4,274 -> 1.016x (nm816.edge_816_loop.seed1.log)
+  INFO  edge nm816 sparse_stream: total 9,430, stock berkeley 4,274 -> 0.453x (nm816.edge_816_full.seed1.log)
+  INFO  edge stock berkeley: total 4,274, stock berkeley 4,274 -> 1.000x (stock.edge_816_dense.seed1.log)
+  INFO  edge stock dense_stream: total 4,885, stock berkeley 4,274 -> 0.875x (stock.edge_816_dense.seed1.log)
+  INFO  rn50_conv nm816 berkeley: total 661,663, stock berkeley 660,642 -> 0.998x (nm816.rn50_conv_816_full.seed1.log)
+  INFO  rn50_conv nm816 dense_stream: total 740,354, stock berkeley 660,642 -> 0.892x (nm816.rn50_conv_816_full.seed1.log)
+  INFO  rn50_conv nm816 sparse_fixa: total 780,548, stock berkeley 660,642 -> 0.846x (nm816.rn50_conv_816_fixa.seed1.log)
+  INFO  rn50_conv nm816 sparse_loop: total 478,253, stock berkeley 660,642 -> 1.381x (nm816.rn50_conv_816_loop.seed1.log)
+  INFO  rn50_conv nm816 sparse_stream: total 1,343,493, stock berkeley 660,642 -> 0.492x (nm816.rn50_conv_816_full.seed1.log)
+  INFO  rn50_conv stock berkeley: total 660,642, stock berkeley 660,642 -> 1.000x (stock.rn50_conv_816_dense.seed1.log)
+  INFO  rn50_conv stock dense_stream: total 739,263, stock berkeley 660,642 -> 0.894x (stock.rn50_conv_816_dense.seed1.log)
+  INFO  small nm816 berkeley: total 14,755, stock berkeley 14,727 -> 0.998x (nm816.small_816_full.seed1.log)
+  INFO  small nm816 dense_stream: total 18,483, stock berkeley 14,727 -> 0.797x (nm816.small_816_full.seed1.log)
+  INFO  small nm816 sparse_fixa: total 22,060, stock berkeley 14,727 -> 0.668x (nm816.small_816_fixa.seed1.log)
+  INFO  small nm816 sparse_loop: total 13,338, stock berkeley 14,727 -> 1.104x (nm816.small_816_loop.seed1.log)
+  INFO  small nm816 sparse_stream: total 34,942, stock berkeley 14,727 -> 0.421x (nm816.small_816_full.seed1.log)
+  INFO  small stock berkeley: total 14,727, stock berkeley 14,727 -> 1.000x (stock.small_816_dense.seed1.log)
+  INFO  small stock dense_stream: total 18,528, stock berkeley 14,727 -> 0.795x (stock.small_816_dense.seed1.log)
+
+R. fair logs (fair_perf_*, berkeley_dense_perf) and their ratios
+  PASS  20261123-151155-nm816-srv/nm816.fair_perf_816.seed1.log: passed, no failure line, every gemmini variant matched the cpu reference once (8)
+  PASS  20261123-151155-nm816-srv/nm816.fair_perf_816.seed1.log: full build of the current fair_perf.c (warm-up, poison, prep lines), program built for 8:16
+  PASS  20261123-151155-nm816-srv/nm816.fair_perf_816.seed1.log: pair counts equal the count computed from i=64 k=128 j=32 and 8:16
+  PASS  20261123-151155-nm816-srv/nm816.fair_perf_816.seed2.log: passed, no failure line, every gemmini variant matched the cpu reference once (8)
+  PASS  20261123-151155-nm816-srv/nm816.fair_perf_816.seed2.log: full build of the current fair_perf.c (warm-up, poison, prep lines), program built for 8:16
+  PASS  20261123-151155-nm816-srv/nm816.fair_perf_816.seed2.log: pair counts equal the count computed from i=64 k=128 j=32 and 8:16
+  PASS  20261123-151155-nm816-srv/nm816.fair_perf_816.seed3.log: passed, no failure line, every gemmini variant matched the cpu reference once (8)
+  PASS  20261123-151155-nm816-srv/nm816.fair_perf_816.seed3.log: full build of the current fair_perf.c (warm-up, poison, prep lines), program built for 8:16
+  PASS  20261123-151155-nm816-srv/nm816.fair_perf_816.seed3.log: pair counts equal the count computed from i=64 k=128 j=32 and 8:16
+  PASS  20261123-151155-nm816-srv/nm816.fair_perf_dense_only.seed1.log: passed, no failure line, every gemmini variant matched the cpu reference once (3)
+  PASS  20261123-151155-nm816-srv/nm816.fair_perf_dense_only.seed1.log: dense-only build of the current fair_perf.c (warm-up, poison, prep lines), program built for 2:4
+  PASS  20261123-151155-nm816-srv/nm816.fair_perf_dense_only.seed1.log: pair counts equal the count computed from i=64 k=128 j=32 and 2:4
+  PASS  20261123-151155-nm816-srv/nm816.fair_perf_dense_only.seed2.log: passed, no failure line, every gemmini variant matched the cpu reference once (3)
+  PASS  20261123-151155-nm816-srv/nm816.fair_perf_dense_only.seed2.log: dense-only build of the current fair_perf.c (warm-up, poison, prep lines), program built for 2:4
+  PASS  20261123-151155-nm816-srv/nm816.fair_perf_dense_only.seed2.log: pair counts equal the count computed from i=64 k=128 j=32 and 2:4
+  PASS  20261123-151155-nm816-srv/nm816.fair_perf_dense_only.seed3.log: passed, no failure line, every gemmini variant matched the cpu reference once (3)
+  PASS  20261123-151155-nm816-srv/nm816.fair_perf_dense_only.seed3.log: dense-only build of the current fair_perf.c (warm-up, poison, prep lines), program built for 2:4
+  PASS  20261123-151155-nm816-srv/nm816.fair_perf_dense_only.seed3.log: pair counts equal the count computed from i=64 k=128 j=32 and 2:4
+  PASS  20261113-160015-fixb-srv/stock.fair_perf_dense_only.seed1.log: passed, no failure line, every gemmini variant matched the cpu reference once (3)
+  PASS  20261113-160015-fixb-srv/stock.fair_perf_dense_only.seed1.log: dense-only build of the current fair_perf.c (warm-up, poison, prep lines), program built for 2:4
+  PASS  20261113-160015-fixb-srv/stock.fair_perf_dense_only.seed1.log: pair counts equal the count computed from i=64 k=128 j=32 and 2:4
+  PASS  20261113-160015-fixb-srv/stock.berkeley_dense_perf.seed1.log: passed, no failure line, every gemmini variant matched the cpu reference once (3)
+  PASS  20261113-160015-fixb-srv/stock.berkeley_dense_perf.seed1.log: pair counts equal the count computed from i=64 k=128 j=32 and 2:4
+  PASS  20261113-160015-fixb-srv/stock.fair_perf_dense_only.seed2.log: passed, no failure line, every gemmini variant matched the cpu reference once (3)
+  PASS  20261113-160015-fixb-srv/stock.fair_perf_dense_only.seed2.log: dense-only build of the current fair_perf.c (warm-up, poison, prep lines), program built for 2:4
+  PASS  20261113-160015-fixb-srv/stock.fair_perf_dense_only.seed2.log: pair counts equal the count computed from i=64 k=128 j=32 and 2:4
+  PASS  20261113-160015-fixb-srv/stock.berkeley_dense_perf.seed2.log: passed, no failure line, every gemmini variant matched the cpu reference once (3)
+  PASS  20261113-160015-fixb-srv/stock.berkeley_dense_perf.seed2.log: pair counts equal the count computed from i=64 k=128 j=32 and 2:4
+  PASS  20261113-160015-fixb-srv/stock.fair_perf_dense_only.seed3.log: passed, no failure line, every gemmini variant matched the cpu reference once (3)
+  PASS  20261113-160015-fixb-srv/stock.fair_perf_dense_only.seed3.log: dense-only build of the current fair_perf.c (warm-up, poison, prep lines), program built for 2:4
+  PASS  20261113-160015-fixb-srv/stock.fair_perf_dense_only.seed3.log: pair counts equal the count computed from i=64 k=128 j=32 and 2:4
+  PASS  20261113-160015-fixb-srv/stock.berkeley_dense_perf.seed3.log: passed, no failure line, every gemmini variant matched the cpu reference once (3)
+  PASS  20261113-160015-fixb-srv/stock.berkeley_dense_perf.seed3.log: pair counts equal the count computed from i=64 k=128 j=32 and 2:4
+  PASS  berkeley_dense_perf: every chip ran the same seeds: stock=1,2,3
+  PASS  fair_perf_<nm>: every chip ran the same seeds: nm816=1,2,3
+  PASS  fair_perf_dense_only: every chip ran the same seeds: nm816=1,2,3; stock=1,2,3
+  PASS  nm816 8:16: array time with reused weights is 0.537-0.537 of the same chip's dense time (ideal 0.500 +-10%): 1,251 -> 672 (fair_perf_816, seeds 1,2,3)
+  PASS  nm816 sparsity off vs stock, same program (fair_perf_dense_only): busy_reuse 1,251 vs 1,251, worst seed pair 0.00% apart (limit 1%)
+  PASS  nm816 sparsity off vs stock, same program (fair_perf_dense_only): busy_fresh 1,350 vs 1,350, worst seed pair 0.00% apart (limit 1%)
+  PASS  nm816 sparsity off vs stock, same program (fair_perf_dense_only): reuse 1,508 vs 1,508, worst seed pair 0.00% apart (limit 1%)
+  PASS  nm816 sparsity off vs stock, same program (fair_perf_dense_only): fresh 1,547 vs 1,547, worst seed pair 0.00% apart (limit 1%)
+
+ALL CHECKS PASSED  (89 checks, 0 skipped)
