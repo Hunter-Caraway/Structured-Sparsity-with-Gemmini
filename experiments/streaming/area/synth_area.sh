@@ -4,15 +4,17 @@
 #   e.g. synth_area.sh GemminiNMRocketConfig nangate45
 # Uses the config's existing generated Verilog on the server (never elaborates).
 # Prints the run folder; fetch it with fetch_area.sh once STATUS exists.
-# Env: AREA_CORE (default 13), MIN_AVAIL_GB (default 12).
+# Env: AREA_CORE (default 13), MIN_AVAIL_GB (default 12), AREA_ALLOW_PARALLEL (default 0; 1 skips the
+# one-run-at-a-time check, pick a free AREA_CORE).
 set -euo pipefail
-[ $# -eq 2 ] || { sed -n '2,8p' "$0"; exit 2; }
+[ $# -eq 2 ] || { sed -n '2,9p' "$0"; exit 2; }
 CFG=$1 LIBNAME=$2
 HERE=$(cd "$(dirname "$0")" && pwd)
 H=ai-user@ai-1769.floridapoly.org
 SSH=(ssh -o ControlPath=/tmp/claude-1000/cm-%C -o BatchMode=yes -o ConnectTimeout=15 "$H")
 CORE=${AREA_CORE:-13}
 MIN_AVAIL_GB=${MIN_AVAIL_GB:-12}
+ALLOW_PARALLEL=${AREA_ALLOW_PARALLEL:-0}
 
 "${SSH[@]}" true || { echo "ssh socket down; reconnect VPN + ControlMaster first"; exit 1; }
 
@@ -26,7 +28,10 @@ for f in area_remote.sh synth_area.ys.in verilog_closure.py parse_area.py; do
 done
 
 # Preflight: one synthesis at a time, enough RAM left for the sims.
-"${SSH[@]}" "pgrep -f '[a]rea_remote.sh' >/dev/null" && { echo "another area run is active"; exit 1; }
+# AREA_ALLOW_PARALLEL=1 skips only the one-run check; the RAM check below still applies.
+if [ "$ALLOW_PARALLEL" != 1 ]; then
+  "${SSH[@]}" "pgrep -f '[a]rea_remote.sh' >/dev/null" && { echo "another area run is active"; exit 1; }
+fi
 "${SSH[@]}" "[ -d ~/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.$CFG/gen-collateral ]" \
   || { echo "no generated Verilog for $CFG on the server"; exit 1; }
 avail_kb=$("${SSH[@]}" "awk '/MemAvailable/{print \$2}' /proc/meminfo")

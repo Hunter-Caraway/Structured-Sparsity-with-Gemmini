@@ -92,5 +92,15 @@ Approvals (user, 2026-11-17): yosys in its own server conda env; Nangate45 + sky
 logic 1547317.2 -> 1645040.6 um^2 (+6.32%), flops 98889 -> 111643 (+12.90%), cells 996536 -> 1036310, SRAM bits 2621440 both.
 ExecuteController 552401.4 -> 634422.2; LoopMatmul 52718.3 -> 67982.4; new LoopMatmulLdIdx 1430.8 (`runs/20261123-151810-GemminiNMRocketConfig-nangate45-area/area.txt`).
 
+## Parallel nm816 area run (2026-12-01)
+- `synth_area.sh` got opt-in env `AREA_ALLOW_PARALLEL` (default 0, unchanged behaviour); 1 skips only the one-area-run check, gen-collateral and MemAvailable checks stay.
+- Why: user approved parallel nm816 with nm48 on 2026-12-01; 0 sims on the box; 2 x 8 GiB `ulimit -v` cap fits in RAM.
+- Launch 15:06:53: `AREA_ALLOW_PARALLEL=1 AREA_CORE=12 ./synth_area.sh GemminiNM816RocketConfig nangate45` (from `experiments/streaming/area/`).
+  Output: `launched ~/area/runs/20261201-150653-GemminiNM816RocketConfig-nangate45-area (core 12, sims 0, MemAvailable 29169068 kB)`.
+- `taskset -cp` check ~60 s later: nm816 area_remote.sh/xargs/sv2v on core 12; nm48 area_remote.sh/yosys (+yosys-abc) on core 13. sv2v running for nm816.
+- Flow files were re-uploaded (identical sha) while nm48 area_remote.sh was running; no effect expected.
+| 20261201-150653-GemminiNM816RocketConfig-nangate45-area | nm816 | running (launched 2026-12-01 15:06, core 12) |
+
 ## RESUME HERE
-Running: nm48 area run `~/area/runs/20261201-150231-GemminiNM48RocketConfig-nangate45-area` (server, launched 2026-12-01 15:02). Next: wait STATUS DONE, `fetch_area.sh`, `parse_area.py --compare` (stock, nm24, nm48). nm816 area not launched (user decision).
+Running (server): nm48 `~/area/runs/20261201-150231-GemminiNM48RocketConfig-nangate45-area` (core 13) and nm816 `~/area/runs/20261201-150653-GemminiNM816RocketConfig-nangate45-area` (core 12).
+Next: wait for both STATUS DONE (check yosys.log/STATUS, not a tight poll), `fetch_area.sh <run name>` each, then 4-way `parse_area.py --compare` (stock `runs/20261117-145438-GemminiRocketConfig-nangate45-area`, nm24, nm48, nm816).
