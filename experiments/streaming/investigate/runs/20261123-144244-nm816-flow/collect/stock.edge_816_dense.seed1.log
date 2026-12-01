@@ -1,0 +1,19 @@
+(set -o pipefail &&  /home/ai-user/chipyard/sims/verilator/simulator-chipyard.harness-GemminiRocketConfig +permissive +dramsim +dramsim_ini_dir=/home/ai-user/chipyard/generators/testchipip/src/main/resources/dramsim2_ini +max-cycles=150000000  +verilator+seed+1 +loadmem=/home/ai-user/sinv/runs/20261123-151155-nm816-srv/bin/edge_816_dense-baremetal  +permissive-off /home/ai-user/sinv/runs/20261123-151155-nm816-srv/bin/edge_816_dense-baremetal </dev/null)
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 15363' or larger
+[UART] UART0 is here (stdin/stdout).
+== Loading device model file '/home/ai-user/chipyard/generators/testchipip/src/main/resources/dramsim2_ini/DDR3_micron_64M_8B_x4_sg15.ini' == 
+== Loading system model file '/home/ai-user/chipyard/generators/testchipip/src/main/resources/dramsim2_ini/system.ini' == 
+===== MemorySystem 0 =====
+CH. 0 TOTAL_STORAGE : 4096MB | 1 Ranks | 16 Devices per rank
+DRAMSim2 Clock Frequency =666666666Hz, CPU Clock Frequency=500000000Hz
+sbench: layer=edge M=36 K=128 N=64 pattern=8:16 build=dense-only run_mask=3 TI=3 TJ=4 data_seed=20261114
+poison reaches all of C (2304 values)
+berkeley      total       4274  cpu_issue_done       4272 | ex_active=1768 rdma_active=1641 wdma_active=721 load_active=988 store_active=612 rs_full=4227 loop_matmul_active=2972 rdma_bytes=51200
+berkeley check: hash 0x8f01389fd35b4f55 expected 0x8f01389fd35b4f55, sampled rows 8/8 -> verified
+berkeley overhead (untimed): poison 4739  evict_l2 338887  check 67814 cycles
+dense_stream  total       4885  cpu_issue_done       4642 | ex_active=1548 rdma_active=1620 wdma_active=691 load_active=988 store_active=440 rs_full=4842 loop_matmul_active=523 rdma_bytes=51200
+dense_stream check: hash 0x8f01389fd35b4f55 expected 0x8f01389fd35b4f55, sampled rows 8/8 -> verified
+dense_stream overhead (untimed): poison 4734  evict_l2 353257  check 67941 cycles
+sbench end cycle 959976
+sbench passed (2 of 2 runs verified)
+- /home/ai-user/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

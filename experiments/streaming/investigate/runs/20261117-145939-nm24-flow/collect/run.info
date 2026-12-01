@@ -1,0 +1,3 @@
+host=AI-1769.floridapoly.org 6.12.0-211.68.1.el10_2.x86_64 nproc=16
+sim.nm24=GemminiNMRocketConfig mtime=2026-11-23T14:42:15 sha256=ff844142354b3326b50d0bc6998547c3b30c7fb06494651880f10252a8c4b39a
+sim.stock=GemminiRocketConfig mtime=2026-11-09T14:04:32 sha256=84c2264ab08524b8e6b6f822b53ebb8613e381219e5ccb8144ad9cc9543b75e4

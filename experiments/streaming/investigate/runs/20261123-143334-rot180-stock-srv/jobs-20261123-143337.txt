@@ -1,0 +1,1 @@
+stock /home/ai-user/sinv/runs/20261123-143334-rot180-stock-srv/src/conv_with_input_dilation_and_rot180-baremetal 1 2000000000

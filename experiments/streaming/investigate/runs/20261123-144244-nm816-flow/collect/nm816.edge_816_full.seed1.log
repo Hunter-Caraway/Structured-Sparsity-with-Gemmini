@@ -1,0 +1,22 @@
+(set -o pipefail &&  /home/ai-user/chipyard/sims/verilator/simulator-chipyard.harness-GemminiNM816RocketConfig +permissive +dramsim +dramsim_ini_dir=/home/ai-user/chipyard/generators/testchipip/src/main/resources/dramsim2_ini +max-cycles=150000000  +verilator+seed+1 +loadmem=/home/ai-user/sinv/runs/20261123-151155-nm816-srv/bin/edge_816_full-baremetal  +permissive-off /home/ai-user/sinv/runs/20261123-151155-nm816-srv/bin/edge_816_full-baremetal </dev/null)
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 15396' or larger
+[UART] UART0 is here (stdin/stdout).
+== Loading device model file '/home/ai-user/chipyard/generators/testchipip/src/main/resources/dramsim2_ini/DDR3_micron_64M_8B_x4_sg15.ini' == 
+== Loading system model file '/home/ai-user/chipyard/generators/testchipip/src/main/resources/dramsim2_ini/system.ini' == 
+===== MemorySystem 0 =====
+CH. 0 TOTAL_STORAGE : 4096MB | 1 Ranks | 16 Devices per rank
+DRAMSim2 Clock Frequency =666666666Hz, CPU Clock Frequency=500000000Hz
+sbench: layer=edge M=36 K=128 N=64 pattern=8:16 build=full run_mask=7 TI=3 TJ=4 data_seed=20261114
+poison reaches all of C (2304 values)
+berkeley      total       4267  cpu_issue_done       4265 | ex_active=1753 rdma_active=1647 wdma_active=728 load_active=939 store_active=615 rs_full=4220 loop_matmul_active=2960 rdma_bytes=51200
+berkeley check: hash 0x8f01389fd35b4f55 expected 0x8f01389fd35b4f55, sampled rows 8/8 -> verified
+berkeley overhead (untimed): poison 4738  evict_l2 339171  check 67810 cycles
+dense_stream  total       4884  cpu_issue_done       4655 | ex_active=1548 rdma_active=1591 wdma_active=679 load_active=938 store_active=436 rs_full=4841 loop_matmul_active=514 rdma_bytes=51200
+dense_stream check: hash 0x8f01389fd35b4f55 expected 0x8f01389fd35b4f55, sampled rows 8/8 -> verified
+dense_stream overhead (untimed): poison 4734  evict_l2 353386  check 68000 cycles
+sparse_stream total       9430  cpu_issue_done       9188 | ex_active=1428 rdma_active=932 wdma_active=690 load_active=588 store_active=442 rs_full=9477 loop_matmul_active=260 rdma_bytes=34816
+sparse_stream check: hash 0x8f01389fd35b4f55 expected 0x8f01389fd35b4f55, sampled rows 8/8 -> verified
+sparse_stream overhead (untimed): poison 4746  evict_l2 353143  check 67528 cycles
+sbench end cycle 1423639
+sbench passed (3 of 3 runs verified)
+- /home/ai-user/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiNM816RocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

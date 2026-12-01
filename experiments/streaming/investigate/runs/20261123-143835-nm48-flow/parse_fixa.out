@@ -1,0 +1,196 @@
+== tests
+nm48  aligned                      s1 PASS rc=0      13s  dense: Verilog $finish
+nm48  conv                         s1 PASS rc=0   15586s  dense: Verilog $finish
+nm48  conv_dw                      s1 PASS rc=0    2578s  dense: Verilog $finish
+nm48  conv_dw_perf                 s1 PASS rc=0    4422s  dense: Verilog $finish
+nm48  conv_first_layer             s1 PASS rc=0    3183s  dense: Verilog $finish
+nm48  conv_perf                    s1 PASS rc=0    3254s  dense: Verilog $finish
+nm48  conv_rect                    s1 PASS rc=0    3029s  dense: Verilog $finish
+nm48  conv_rect_pool               s1 PASS rc=0    4466s  dense: Verilog $finish
+nm48  conv_stride                  s1 PASS rc=0    3367s  dense: Verilog $finish
+nm48  conv_trans_input_3120        s1 PASS rc=0   16557s  dense: Verilog $finish
+nm48  conv_trans_input_3120_with_kernel_dilation s1 PASS rc=0   49789s  dense: Verilog $finish
+nm48  conv_trans_output_1203       s1 PASS rc=0   16207s  dense: Verilog $finish
+nm48  conv_trans_weight_0132       s1 PASS rc=0   16265s  dense: Verilog $finish
+nm48  conv_trans_weight_1203       s1 PASS rc=0   14931s  dense: Verilog $finish
+nm48  conv_with_input_dilation     s1 PASS rc=0   140223s  dense: Verilog $finish
+nm48  conv_with_input_dilation_and_neg_padding s1 PASS rc=0   113457s  dense: Verilog $finish
+nm48  conv_with_input_dilation_and_rot180 s1 PASS rc=0   222404s  dense: Verilog $finish
+nm48  conv_with_kernel_dilation    s1 PASS rc=0   72888s  dense: Verilog $finish
+nm48  conv_with_pool               s1 PASS rc=0   16900s  dense: Verilog $finish
+nm48  conv_with_rot180             s1 PASS rc=0   84778s  dense: Verilog $finish
+nm48  gemmini_counter              s1 KNOWN-BERKELEY FAIL rc=255    87s  dense: *** FAILED *** (tohost = 1) (berkeley-issues.md B4, not counted)
+nm48  global_average               s1 KNOWN-BERKELEY FAIL rc=255   677s  dense: *** FAILED *** (tohost = 1) (berkeley-issues.md B5, not counted)
+nm48  matmul                       s1 PASS rc=0   24774s  dense: Verilog $finish
+nm48  matmul_os                    s1 PASS rc=0    5759s  dense: Verilog $finish
+nm48  matmul_ws                    s1 PASS rc=0    8659s  dense: Verilog $finish
+nm48  matrix_add                   s1 PASS rc=0     449s  dense: Verilog $finish
+nm48  mvin_mvout                   s1 PASS rc=0      54s  dense: Verilog $finish
+nm48  mvin_mvout_acc               s1 PASS rc=0     357s  dense: Verilog $finish
+nm48  mvin_mvout_acc_full          s1 PASS rc=0     122s  dense: Verilog $finish
+nm48  mvin_mvout_acc_full_stride   s1 PASS rc=0     482s  dense: Verilog $finish
+nm48  mvin_mvout_acc_stride        s1 PASS rc=0    7625s  dense: Verilog $finish
+nm48  mvin_mvout_acc_zero_stride   s1 PASS rc=0      53s  dense: Verilog $finish
+nm48  mvin_mvout_block_stride      s1 PASS rc=0      23s  dense: Verilog $finish
+nm48  mvin_mvout_stride            s1 PASS rc=0     616s  dense: Verilog $finish
+nm48  mvin_mvout_zeros             s1 PASS rc=0       9s  dense: Verilog $finish
+nm48  mvin_scale                   s1 PASS rc=0      97s  dense: Verilog $finish
+nm48  nm_sparse_debug_48           s1 PASS rc=0    1079s  nm_sparse_debug passed
+nm48  nm_sparse_loop_48            s1 PASS rc=0   256061s  nm_sparse_loop passed
+nm48  nm_sparse_loop_neg100_48     s1 PASS rc=255   304s  Controller.scala:653 @ sparse-loop-fix: sparse loop started with index tiles pending in the FIFO: gemmini_nm_rese
+nm48  nm_sparse_loop_neg10_48      s1 PASS rc=255   265s  Controller.scala:298 @ sparse-loop-fix: LOOP_WS nm flag (rs1[3]) differs from n:m sparse mode (config_ex rs1[10])
+nm48  nm_sparse_loop_neg11_48      s1 PASS rc=255   237s  Controller.scala:298 @ sparse-loop-fix: LOOP_WS nm flag (rs1[3]) differs from n:m sparse mode (config_ex rs1[10])
+nm48  nm_sparse_loop_neg120_48     s1 PASS rc=255   292s  Controller.scala:608 @ sparse-loop-fix: LOAD_IDX needs cols == 16 and 1..16 rows
+nm48  nm_sparse_loop_neg121_48     s1 PASS rc=255   236s  Controller.scala:608 @ sparse-loop-fix: LOAD_IDX needs cols == 16 and 1..16 rows
+nm48  nm_sparse_loop_neg122_48     s1 PASS rc=255   274s  Controller.scala:608 @ sparse-loop-fix: LOAD_IDX needs cols == 16 and 1..16 rows
+nm48  nm_sparse_loop_neg130_48     s1 PASS rc=255   297s  Controller.scala:611 @ sparse-loop-fix: LOAD_IDX destination must be a scratchpad row address
+nm48  nm_sparse_loop_neg131_48     s1 PASS rc=255   314s  Controller.scala:611 @ sparse-loop-fix: LOAD_IDX destination must be a scratchpad row address
+nm48  nm_sparse_loop_neg132_48     s1 PASS rc=255   192s  Controller.scala:611 @ sparse-loop-fix: LOAD_IDX destination must be a scratchpad row address
+nm48  nm_sparse_loop_neg133_48     s1 PASS rc=255   172s  Controller.scala:611 @ sparse-loop-fix: LOAD_IDX destination must be a scratchpad row address
+nm48  nm_sparse_loop_neg20_48      s1 PASS rc=255   274s  Controller.scala:300 @ sparse-loop-fix: LOOP_CONV_WS issued while n:m sparse mode (config_ex rs1[10]) is on
+nm48  nm_sparse_loop_neg30_48      s1 PASS rc=255   302s  Controller.scala:310 @ sparse-loop-fix: LOOP_WS with rs1[3] set needs LOOP_WS_CONFIG_NM (funct 28) first
+nm48  nm_sparse_loop_neg40_48      s1 PASS rc=255   315s  Controller.scala:311 @ sparse-loop-fix: LOOP_WS_CONFIG_NM (funct 28) without LOOP_WS rs1[3]
+nm48  nm_sparse_loop_neg50_48      s1 PASS rc=255   256s  Controller.scala:305 @ sparse-loop-fix: LOOP_WS_CONFIG_NM needs a non-zero 16-byte aligned rs1 and rs2 == 0
+nm48  nm_sparse_loop_neg51_48      s1 PASS rc=255   247s  Controller.scala:305 @ sparse-loop-fix: LOOP_WS_CONFIG_NM needs a non-zero 16-byte aligned rs1 and rs2 == 0
+nm48  nm_sparse_loop_neg52_48      s1 PASS rc=255   310s  Controller.scala:305 @ sparse-loop-fix: LOOP_WS_CONFIG_NM needs a non-zero 16-byte aligned rs1 and rs2 == 0
+nm48  nm_sparse_loop_neg60_48      s1 PASS rc=255   262s  LoopMatmul.scala:1388 @ sparse-loop-fix: sparse loop needs an even K tile count and pad_K == 0 (K % 2*DIM)
+nm48  nm_sparse_loop_neg61_48      s1 PASS rc=255   253s  LoopMatmul.scala:1388 @ sparse-loop-fix: sparse loop needs an even K tile count and pad_K == 0 (K % 2*DIM)
+nm48  nm_sparse_loop_neg70_48      s1 PASS rc=255   297s  LoopMatmul.scala:1386 @ sparse-loop-fix: sparse loop does not support transposes, resadd, low_D or spad-only
+nm48  nm_sparse_loop_neg71_48      s1 PASS rc=255   279s  LoopMatmul.scala:1386 @ sparse-loop-fix: sparse loop does not support transposes, resadd, low_D or spad-only
+nm48  nm_sparse_loop_neg72_48      s1 PASS rc=255   299s  LoopMatmul.scala:1386 @ sparse-loop-fix: sparse loop does not support transposes, resadd, low_D or spad-only
+nm48  nm_sparse_loop_neg73_48      s1 PASS rc=255   287s  LoopMatmul.scala:1386 @ sparse-loop-fix: sparse loop does not support transposes, resadd, low_D or spad-only
+nm48  nm_sparse_loop_neg74_48      s1 PASS rc=255   305s  LoopMatmul.scala:1386 @ sparse-loop-fix: sparse loop does not support transposes, resadd, low_D or spad-only
+nm48  nm_sparse_loop_neg80_48      s1 PASS rc=255   283s  Controller.scala:312 @ sparse-loop-fix: sparse loop needs A_stride == 1
+nm48  nm_sparse_loop_neg90_48      s1 PASS rc=255   229s  LoopMatmul.scala:1390 @ sparse-loop-fix: A, B and index regions do not fit in the loop's scratchpad half (or index
+nm48  nm_sparse_loop_neg91_48      s1 PASS rc=255   305s  LoopMatmul.scala:1390 @ sparse-loop-fix: A, B and index regions do not fit in the loop's scratchpad half (or index
+nm48  nm_sparse_loop_neg92_48      s1 PASS rc=255   310s  LoopMatmul.scala:1390 @ sparse-loop-fix: A, B and index regions do not fit in the loop's scratchpad half (or index
+nm48  nm_sparse_matmul_48          s1 PASS rc=0    1415s  nm_sparse_matmul passed
+nm48  nm_sparse_perf_48            s1 PASS rc=0    6773s  nm_sparse_perf passed
+nm48  nm_sparse_protocol_48        s1 PASS rc=0    1189s  nm_sparse_protocol passed
+nm48  nm_sparse_protocol_neg10_48  s1 PASS rc=255    66s  Controller.scala:298 @ sparse-loop-fix: LOOP_WS nm flag (rs1[3]) differs from n:m sparse mode (config_ex rs1[10])
+nm48  nm_sparse_protocol_neg14_48  s1 PASS rc=255    56s  ExecuteController.scala:949 @ n:m sparse mode of a compute differs from the mode its weights were preloaded in
+nm48  nm_sparse_protocol_neg4_48   s1 PASS rc=255    89s  Controller.scala:622 @ n:m index fifo deadlock: more than 4 index tiles sent ahead of their preloads
+nm48  nm_sparse_protocol_neg7_48   s1 PASS rc=255    60s  ExecuteController.scala:949 @ n:m sparse mode of a compute differs from the mode its weights were preloaded in
+nm48  nm_sparse_protocol_neg9_48   s1 PASS rc=255    66s  ExecuteController.scala:677 @ n:m sparse mode (config_ex rs1[10]) needs weight stationary dataflow with a_transpose = 0 
+nm48  nm_sparse_sw_48              s1 PASS rc=0    5043s  nm_sparse_sw passed
+nm48  padded                       s1 PASS rc=0      24s  dense: Verilog $finish
+nm48  raw_hazard                   s1 PASS rc=0      32s  dense: Verilog $finish
+nm48  resadd                       s1 PASS rc=0      32s  dense: Verilog $finish
+nm48  resadd_stride                s1 PASS rc=0     175s  dense: Verilog $finish
+nm48  template                     s1 PASS rc=0     130s  dense: Verilog $finish
+nm48  tiled_matmul_cpu             s1 PASS rc=0   10674s  dense: Verilog $finish
+nm48  tiled_matmul_option          s1 PASS rc=0   62712s  dense: Verilog $finish
+nm48  tiled_matmul_os              s1 PASS rc=0    5057s  dense: Verilog $finish
+nm48  tiled_matmul_ws              s1 PASS rc=0    5317s  dense: Verilog $finish
+nm48  tiled_matmul_ws_At           s1 PASS rc=0    1456s  dense: Verilog $finish
+nm48  tiled_matmul_ws_Bt           s1 PASS rc=0    1653s  dense: Verilog $finish
+nm48  tiled_matmul_ws_full_C       s1 PASS rc=0    1135s  dense: Verilog $finish
+nm48  tiled_matmul_ws_igelu        s1 PASS rc=0       5s  dense: Verilog $finish [NOTE berkeley-issues.md B6: exits before testing, vacuous pass]
+nm48  tiled_matmul_ws_layernorm    s1 PASS rc=0       5s  dense: Verilog $finish [NOTE berkeley-issues.md B6: exits before testing, vacuous pass]
+nm48  tiled_matmul_ws_low_D        s1 PASS rc=0    1292s  dense: Verilog $finish
+nm48  tiled_matmul_ws_perf         s1 PASS rc=0     129s  dense: Verilog $finish
+nm48  tiled_matmul_ws_softmax      s1 PASS rc=0       7s  dense: Verilog $finish [NOTE berkeley-issues.md B6: exits before testing, vacuous pass]
+nm48  transpose                    s1 PASS rc=0     142s  dense: Verilog $finish
+tests: 90 PASS, 0 FAIL, 2 KNOWN-BERKELEY FAIL (not counted)
+
+== KNOWN-BERKELEY FAIL (fail on stock RTL too; berkeley-issues.md; not counted in the exit status)
+nm48  gemmini_counter              s1 rc=255 dense: *** FAILED *** (tohost = 1) (berkeley-issues.md B4, not counted)
+nm48  global_average               s1 rc=255 dense: *** FAILED *** (tohost = 1) (berkeley-issues.md B5, not counted)
+
+== fair_perf
+nm48 seed 1 ok pattern=4:8 matches=8 dense=1475 dense_reuse=1483 sparse=3182 sparse_reuse=1589 sparse_batched=2834 sparse_spad=1037 dense_loop=3126 sparse_loop=2622 cpu_dense=1089 cpu_dense_reuse=1049 cpu_sparse=2266 cpu_sparse_reuse=1120 cpu_sparse_batched=2126 cpu_sparse_spad=723 cpu_meta_only=1493
+nm48 seed 2 ok pattern=4:8 matches=8 dense=1475 dense_reuse=1483 sparse=3182 sparse_reuse=1589 sparse_batched=2834 sparse_spad=1037 dense_loop=3126 sparse_loop=2622 cpu_dense=1089 cpu_dense_reuse=1049 cpu_sparse=2266 cpu_sparse_reuse=1120 cpu_sparse_batched=2126 cpu_sparse_spad=723 cpu_meta_only=1493
+nm48 seed 3 ok pattern=4:8 matches=8 dense=1475 dense_reuse=1483 sparse=3182 sparse_reuse=1589 sparse_batched=2834 sparse_spad=1037 dense_loop=3126 sparse_loop=2622 cpu_dense=1089 cpu_dense_reuse=1049 cpu_sparse=2266 cpu_sparse_reuse=1120 cpu_sparse_batched=2126 cpu_sparse_spad=723 cpu_meta_only=1493
+nm48 fair_perf_dense_only seed 1 ok pattern=2:4 matches=3 dense=1547 dense_reuse=1508 dense_loop=3119 cpu_dense=1103 cpu_dense_reuse=1059
+nm48 fair_perf_dense_only seed 2 ok pattern=2:4 matches=3 dense=1547 dense_reuse=1508 dense_loop=3119 cpu_dense=1103 cpu_dense_reuse=1059
+nm48 fair_perf_dense_only seed 3 ok pattern=2:4 matches=3 dense=1547 dense_reuse=1508 dense_loop=3119 cpu_dense=1103 cpu_dense_reuse=1059
+fair ranges (seeds):
+  nm48 cpu_dense            min    1089 max    1089 n=3
+  nm48 cpu_dense_reuse      min    1049 max    1049 n=3
+  nm48 cpu_meta_only        min    1493 max    1493 n=3
+  nm48 cpu_sparse           min    2266 max    2266 n=3
+  nm48 cpu_sparse_batched   min    2126 max    2126 n=3
+  nm48 cpu_sparse_reuse     min    1120 max    1120 n=3
+  nm48 cpu_sparse_spad      min     723 max     723 n=3
+  nm48 dense                min    1475 max    1475 n=3
+  nm48 dense_loop           min    3126 max    3126 n=3
+  nm48 dense_reuse          min    1483 max    1483 n=3
+  nm48 sparse               min    3182 max    3182 n=3
+  nm48 sparse_batched       min    2834 max    2834 n=3
+  nm48 sparse_loop          min    2622 max    2622 n=3
+  nm48 sparse_reuse         min    1589 max    1589 n=3
+  nm48 sparse_spad          min    1037 max    1037 n=3
+  nm48 fair_perf_dense_only cpu_dense            min    1103 max    1103 n=3
+  nm48 fair_perf_dense_only cpu_dense_reuse      min    1059 max    1059 n=3
+  nm48 fair_perf_dense_only dense                min    1547 max    1547 n=3
+  nm48 fair_perf_dense_only dense_loop           min    3119 max    3119 n=3
+  nm48 fair_perf_dense_only dense_reuse          min    1508 max    1508 n=3
+
+== streaming
+nm48 bert_ffn1_48_fixa        s1 ok sbench passed (1 of 1 runs verified) | sparse_fixa total=1842277 cpu=1840700 ex=1218821
+nm48 bert_ffn1_48_full        s1 ok sbench passed (3 of 3 runs verified) | berkeley total=1438269 cpu=1438218 ex=1182867  dense_stream total=1829836 cpu=1828176 ex=1201755  sparse_stream total=2998256 cpu=2996572 ex=1204888
+nm48 bert_ffn1_48_loop        s1 ok sbench passed (1 of 1 runs verified) [sparse_loop tiles I=5 J=6 K=48] | sparse_loop total=1204037 cpu=1203986 ex=913592
+nm48 bert_ffn2_48_fixa        s1 ok sbench passed (1 of 1 runs verified) | sparse_fixa total=1784266 cpu=1783056 ex=1238693
+nm48 bert_ffn2_48_full        s1 ok sbench passed (3 of 3 runs verified) | berkeley total=1761069 cpu=1761067 ex=1417775  dense_stream total=1761240 cpu=1760004 ex=1199121  sparse_stream total=2913160 cpu=2911947 ex=1212914
+nm48 bert_ffn2_48_loop        s1 ok sbench passed (1 of 1 runs verified) [sparse_loop tiles I=5 J=6 K=56] | sparse_loop total=1253817 cpu=1253815 ex=928787
+nm48 bert_qkv_48_fixa         s1 ok sbench passed (1 of 1 runs verified) | sparse_fixa total=465654 cpu=464420 ex=305614
+nm48 bert_qkv_48_full         s1 ok sbench passed (3 of 3 runs verified) | berkeley total=316584 cpu=316582 ex=291594  dense_stream total=460725 cpu=459261 ex=299907  sparse_stream total=743108 cpu=741840 ex=301076
+nm48 bert_qkv_48_loop         s1 ok sbench passed (1 of 1 runs verified) [sparse_loop tiles I=5 J=6 K=48] | sparse_loop total=278589 cpu=278587 ex=235149
+nm48 edge_48_fixa             s1 ok sbench passed (1 of 1 runs verified) | sparse_fixa total=5690 cpu=5432 ex=1454
+nm48 edge_48_full             s1 ok sbench passed (3 of 3 runs verified) | berkeley total=4266 cpu=4264 ex=1782  dense_stream total=4881 cpu=4625 ex=1554  sparse_stream total=9517 cpu=9334 ex=1425
+nm48 edge_48_loop             s1 ok sbench passed (1 of 1 runs verified) [sparse_loop tiles I=3 J=4 K=8] | sparse_loop total=4179 cpu=4177 ex=1227
+nm48 rn50_conv_48_fixa        s1 ok sbench passed (1 of 1 runs verified) | sparse_fixa total=785823 cpu=785275 ex=482090
+nm48 rn50_conv_48_full        s1 ok sbench passed (3 of 3 runs verified) | berkeley total=661155 cpu=661153 ex=562880  dense_stream total=739496 cpu=738886 ex=485671  sparse_stream total=1350011 cpu=1349376 ex=473469
+nm48 rn50_conv_48_loop        s1 ok sbench passed (1 of 1 runs verified) [sparse_loop tiles I=5 J=6 K=56] | sparse_loop total=454877 cpu=454875 ex=373404
+nm48 small_48_fixa            s1 ok sbench passed (1 of 1 runs verified) | sparse_fixa total=20780 cpu=19485 ex=8788
+nm48 small_48_full            s1 ok sbench passed (3 of 3 runs verified) | berkeley total=14749 cpu=14747 ex=9257  dense_stream total=18479 cpu=17099 ex=8604  sparse_stream total=35501 cpu=34190 ex=8845
+nm48 small_48_loop            s1 ok sbench passed (1 of 1 runs verified) [sparse_loop tiles I=4 J=8 K=16] | sparse_loop total=13116 cpu=13114 ex=6528
+stock bert_ffn1_48_dense       s1 ok sbench passed (2 of 2 runs verified) | berkeley total=1437903 cpu=1437852 ex=1182745  dense_stream total=1828764 cpu=1827059 ex=1201836
+stock bert_ffn2_48_dense       s1 ok sbench passed (2 of 2 runs verified) | berkeley total=1761538 cpu=1761536 ex=1417888  dense_stream total=1762915 cpu=1761636 ex=1199391
+stock bert_qkv_48_dense        s1 ok sbench passed (2 of 2 runs verified) | berkeley total=317138 cpu=317136 ex=292060  dense_stream total=461230 cpu=460011 ex=299949
+stock edge_48_dense            s1 ok sbench passed (2 of 2 runs verified) | berkeley total=4298 cpu=4296 ex=1782  dense_stream total=4865 cpu=4615 ex=1554
+stock rn50_conv_48_dense       s1 ok sbench passed (2 of 2 runs verified) | berkeley total=662874 cpu=662872 ex=563166  dense_stream total=739045 cpu=738439 ex=485539
+stock small_48_dense           s1 ok sbench passed (2 of 2 runs verified) | berkeley total=14803 cpu=14801 ex=9260  dense_stream total=18461 cpu=17082 ex=8628
+stream ranges (total, seeds):
+  nm48 bert_ffn1_48_fixa        sparse_fixa    min   1842277 max   1842277 n=1
+  nm48 bert_ffn1_48_full        berkeley       min   1438269 max   1438269 n=1
+  nm48 bert_ffn1_48_full        dense_stream   min   1829836 max   1829836 n=1
+  nm48 bert_ffn1_48_full        sparse_stream  min   2998256 max   2998256 n=1
+  nm48 bert_ffn1_48_loop        sparse_loop    min   1204037 max   1204037 n=1
+  nm48 bert_ffn2_48_fixa        sparse_fixa    min   1784266 max   1784266 n=1
+  nm48 bert_ffn2_48_full        berkeley       min   1761069 max   1761069 n=1
+  nm48 bert_ffn2_48_full        dense_stream   min   1761240 max   1761240 n=1
+  nm48 bert_ffn2_48_full        sparse_stream  min   2913160 max   2913160 n=1
+  nm48 bert_ffn2_48_loop        sparse_loop    min   1253817 max   1253817 n=1
+  nm48 bert_qkv_48_fixa         sparse_fixa    min    465654 max    465654 n=1
+  nm48 bert_qkv_48_full         berkeley       min    316584 max    316584 n=1
+  nm48 bert_qkv_48_full         dense_stream   min    460725 max    460725 n=1
+  nm48 bert_qkv_48_full         sparse_stream  min    743108 max    743108 n=1
+  nm48 bert_qkv_48_loop         sparse_loop    min    278589 max    278589 n=1
+  nm48 edge_48_fixa             sparse_fixa    min      5690 max      5690 n=1
+  nm48 edge_48_full             berkeley       min      4266 max      4266 n=1
+  nm48 edge_48_full             dense_stream   min      4881 max      4881 n=1
+  nm48 edge_48_full             sparse_stream  min      9517 max      9517 n=1
+  nm48 edge_48_loop             sparse_loop    min      4179 max      4179 n=1
+  nm48 rn50_conv_48_fixa        sparse_fixa    min    785823 max    785823 n=1
+  nm48 rn50_conv_48_full        berkeley       min    661155 max    661155 n=1
+  nm48 rn50_conv_48_full        dense_stream   min    739496 max    739496 n=1
+  nm48 rn50_conv_48_full        sparse_stream  min   1350011 max   1350011 n=1
+  nm48 rn50_conv_48_loop        sparse_loop    min    454877 max    454877 n=1
+  nm48 small_48_fixa            sparse_fixa    min     20780 max     20780 n=1
+  nm48 small_48_full            berkeley       min     14749 max     14749 n=1
+  nm48 small_48_full            dense_stream   min     18479 max     18479 n=1
+  nm48 small_48_full            sparse_stream  min     35501 max     35501 n=1
+  nm48 small_48_loop            sparse_loop    min     13116 max     13116 n=1
+  stock bert_ffn1_48_dense       berkeley       min   1437903 max   1437903 n=1
+  stock bert_ffn1_48_dense       dense_stream   min   1828764 max   1828764 n=1
+  stock bert_ffn2_48_dense       berkeley       min   1761538 max   1761538 n=1
+  stock bert_ffn2_48_dense       dense_stream   min   1762915 max   1762915 n=1
+  stock bert_qkv_48_dense        berkeley       min    317138 max    317138 n=1
+  stock bert_qkv_48_dense        dense_stream   min    461230 max    461230 n=1
+  stock edge_48_dense            berkeley       min      4298 max      4298 n=1
+  stock edge_48_dense            dense_stream   min      4865 max      4865 n=1
+  stock rn50_conv_48_dense       berkeley       min    662874 max    662874 n=1
+  stock rn50_conv_48_dense       dense_stream   min    739045 max    739045 n=1
+  stock small_48_dense           berkeley       min     14803 max     14803 n=1
+  stock small_48_dense           dense_stream   min     18461 max     18461 n=1

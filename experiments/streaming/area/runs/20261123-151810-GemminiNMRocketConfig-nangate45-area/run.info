@@ -1,0 +1,18 @@
+config=GemminiNMRocketConfig
+lib=nangate45 /home/ai-user/area/pdk/nangate45/NangateOpenCellLibrary_typical.lib
+lib_sha256=8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1
+top=Gemmini
+host=AI-1769.floridapoly.org core=13 nice=10
+ulimit_v_kb=8388608
+yosys=Yosys 0.71+ (git sha1 10084e2a1-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_h2af6b36_1794507923/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]
+yosys_abc=/home/ai-user/miniforge3/envs/yosys/bin/yosys-abc
+sv2v=sv2v 0.0.11-33-gdf01650 /home/ai-user/miniforge3/envs/yosys/bin/zachjs-sv2v
+sv2v_out_sha256=76d35795e46fe8d2ad81b3fa9221acc1e76a39c1968c8f9785863d502efbaee8 /home/ai-user/area/work/20261123-151810-GemminiNMRocketConfig-nangate45-area/top_sv2v.v
+flow_sha256=28e2d585cd29e9d972fb02d6984253f28badc6bbb791a328c3e936fde17b82a4  area_remote.sh 5e9498f64232102adffee8b6fcb1578ad29a09a96775fdd4f9aa11b401287fa1  synth_area.ys.in 77d42ee8533b0f2d698261571bdb71b4d7e2d66781b6783c9db532fc75aceba6  verilog_closure.py 
+verilog_files=144 list_sha256=3bf7a81a65b947299d3d7016f791bef6ba5495aa92a7baa1a07d7be1a21d81ac
+sims_expected=11 sims_at_start=11
+memavail_kb_at_start=30796600
+start=2026-11-23T15:21:45-05:00
+end=2026-11-23T23:43:50-05:00
+yosys_wall_s=30125
+sims_at_end=11
