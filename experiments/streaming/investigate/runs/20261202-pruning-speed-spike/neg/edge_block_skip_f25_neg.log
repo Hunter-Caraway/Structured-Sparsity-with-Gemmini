@@ -1,0 +1,12 @@
+prunebench: layer=edge tag=block_f25 variant=block_skip M=36 K=128 N=64 BN=64 TI=3 TJ=4 data_seed=20261114
+poison reaches all of C (2304 values)
+block_skip    total       2765  cpu_issue_done       2763 | ex_active=23854 rdma_active=25606 wdma_active=24281 load_active=22449 store_active=23863 rs_full=25026 loop_matmul_active=23522 rdma_bytes=7
+block_skip mismatch at (18,63): got 4669 want 4668
+block_skip check: hash 0x01aaa5f0e1775781 expected 0xbe668c45e1775781, sampled rows 7/8 -> MISMATCH
+block_skip overhead (untimed): poison 647  evict_l2 14350  check 38961 cycles
+sbench end cycle 105031
+sbench FAILED (0 of 1 runs verified)
+Gemmini extension configured with:
+    dim = 16
+    n:m sparsity = 2:4
+*** FAILED *** (tohost = 1)

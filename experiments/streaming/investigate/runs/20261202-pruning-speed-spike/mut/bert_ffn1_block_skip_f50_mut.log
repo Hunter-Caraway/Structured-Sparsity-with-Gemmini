@@ -1,0 +1,12 @@
+prunebench: layer=bert_ffn1 tag=block_f50 variant=block_skip M=128 K=768 N=3072 BN=3072 TI=8 TJ=4 data_seed=20261111
+poison reaches all of C (393216 values)
+block_skip    total    1502276  cpu_issue_done    1502274 | ex_active=24386358 rdma_active=24416725 wdma_active=24381978 load_active=24400371 store_active=24334998 rs_full=24476382 loop_matmul_active=24413400 rdma_bytes=7
+block_skip mismatch at (0,16): got 134732 want 134448
+block_skip check: hash 0x6aae673c32422692 expected 0xeef4a031114304eb, sampled rows 0/8 -> MISMATCH
+block_skip overhead (untimed): poison 18953  evict_l2 14351  check 719523 cycles
+sbench end cycle 5470032
+sbench FAILED (0 of 1 runs verified)
+Gemmini extension configured with:
+    dim = 16
+    n:m sparsity = 2:4
+*** FAILED *** (tohost = 1)

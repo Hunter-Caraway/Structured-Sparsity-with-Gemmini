@@ -1,0 +1,12 @@
+prunebench: layer=bert_qkv tag=chan_f50 variant=chan_dense M=128 K=768 N=768 BN=384 TI=8 TJ=4 data_seed=20261110
+poison reaches all of C (49152 values)
+chan_dense    total       1787  cpu_issue_done       1785 | ex_active=17996 rdma_active=16710 wdma_active=16707 load_active=16529 store_active=18565 rs_full=18955 loop_matmul_active=17375 rdma_bytes=12
+chan_dense mismatch at (64,383): got -86080 want -86081
+chan_dense check: hash 0xfe530ae2e26dc2d4 expected 0x112b3727e26dc2d4, sampled rows 7/8 -> MISMATCH
+chan_dense overhead (untimed): poison 2856  evict_l2 14351  check 137566 cycles
+sbench end cycle 585031
+sbench FAILED (0 of 1 runs verified)
+Gemmini extension configured with:
+    dim = 16
+    n:m sparsity = 2:4
+*** FAILED *** (tohost = 1)

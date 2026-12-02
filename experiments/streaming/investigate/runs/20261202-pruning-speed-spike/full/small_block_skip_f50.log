@@ -1,0 +1,10 @@
+prunebench: layer=small tag=block_f50 variant=block_skip M=64 K=256 N=128 BN=128 TI=4 TJ=8 data_seed=20261109
+poison reaches all of C (8192 values)
+block_skip    total      12208  cpu_issue_done      12206 | ex_active=167068 rdma_active=166945 wdma_active=166490 load_active=164593 store_active=168543 rs_full=176016 loop_matmul_active=170437 rdma_bytes=4
+block_skip check: hash 0x6d194bb9f0ad9fc3 expected 0x6d194bb9f0ad9fc3, sampled rows 8/8 -> verified
+block_skip overhead (untimed): poison 859  evict_l2 14350  check 51611 cycles
+sbench end cycle 175032
+sbench passed (1 of 1 runs verified)
+Gemmini extension configured with:
+    dim = 16
+    n:m sparsity = 2:4

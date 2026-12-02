@@ -1,0 +1,10 @@
+prunebench: layer=bert_ffn1 tag=full variant=berkeley M=128 K=768 N=3072 BN=3072 TI=8 TJ=4 data_seed=20261111
+poison reaches all of C (393216 values)
+berkeley      total      12000  cpu_issue_done      11998 | ex_active=123002 rdma_active=127697 wdma_active=123722 load_active=121643 store_active=125131 rs_full=124376 loop_matmul_active=124526 rdma_bytes=12
+berkeley check: hash 0x156f615d18f031aa expected 0x156f615d18f031aa, sampled rows 8/8 -> verified
+berkeley overhead (untimed): poison 18954  evict_l2 14351  check 890153 cycles
+sbench end cycle 4145031
+sbench passed (1 of 1 runs verified)
+Gemmini extension configured with:
+    dim = 16
+    n:m sparsity = 2:4

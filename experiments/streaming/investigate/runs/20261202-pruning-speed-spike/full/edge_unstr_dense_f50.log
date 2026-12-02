@@ -1,0 +1,10 @@
+prunebench: layer=edge tag=unstr_f50 variant=unstr_dense M=36 K=128 N=64 BN=64 TI=3 TJ=4 data_seed=20261114
+poison reaches all of C (2304 values)
+unstr_dense   total        402  cpu_issue_done        400 | ex_active=2114 rdma_active=2790 wdma_active=3484 load_active=2798 store_active=4413 rs_full=4891 loop_matmul_active=4200 rdma_bytes=11
+unstr_dense check: hash 0x83c96ae5d75d0acc expected 0x83c96ae5d75d0acc, sampled rows 8/8 -> verified
+unstr_dense overhead (untimed): poison 648  evict_l2 14350  check 33443 cycles
+sbench end cycle 95032
+sbench passed (1 of 1 runs verified)
+Gemmini extension configured with:
+    dim = 16
+    n:m sparsity = 2:4

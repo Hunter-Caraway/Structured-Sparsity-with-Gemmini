@@ -1,0 +1,10 @@
+prunebench: layer=rn50_conv tag=chan_f25 variant=chan_dense M=196 K=2304 N=256 BN=64 TI=8 TJ=4 data_seed=20261113
+poison reaches all of C (12544 values)
+chan_dense    total       1502  cpu_issue_done       1500 | ex_active=17022 rdma_active=16272 wdma_active=15844 load_active=14146 store_active=14889 rs_full=16781 loop_matmul_active=15767 rdma_bytes=6
+chan_dense check: hash 0xae9cdf7795b419af expected 0xae9cdf7795b419af, sampled rows 8/8 -> verified
+chan_dense overhead (untimed): poison 1208  evict_l2 14350  check 56217 cycles
+sbench end cycle 205031
+sbench passed (1 of 1 runs verified)
+Gemmini extension configured with:
+    dim = 16
+    n:m sparsity = 2:4
