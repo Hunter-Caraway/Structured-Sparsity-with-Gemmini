@@ -1,0 +1,32 @@
+[15:53:13] run dir /home/hunter/gemmini-sparsity/experiments/accuracy/runs-retrain25/20261123-155313-mrpc-1_4-s1
+[15:53:13] run.info {"model": "bert-base-uncased", "task": "mrpc", "pattern": "1:4", "seed": 1, "parent": "/home/hunter/gemmini-sparsity/experiments/accuracy/runs/20261118-232021-mrpc-2_4-s1", "max_steps": null, "threads": 8, "hparams": {"lr": 2e-05, "batch_size": 32, "epochs": 3, "weight_decay": 0.01, "warmup_ratio": 0.1, "max_grad_norm": 1.0, "max_len": 128, "calib_examples": 512}, "git_head": "be82020a2746867f0a762de32f87d26f3a0ff294", "git_dirty_accuracy_dir": ["M experiments/accuracy/collect.py", " M experiments/accuracy/nm_acc.py", " M experiments/accuracy/run_config.py", " M experiments/accuracy/run_queue.sh", "?? experiments/accuracy/diag/", "?? experiments/accuracy/queues/calibpad/", "?? experiments/accuracy/queues/calibpad25/", "?? experiments/accuracy/reeval/", "?? experiments/accuracy/reeval_int8.py", "?? experiments/accuracy/runs-retrain25/", "?? experiments/accuracy/test_calib.py"], "script_sha256": {"nm_acc.py": "d646eda66f38c7b1febb09e4899a55110a1ee69dd0d212c59bc6994771d32ad5", "run_config.py": "86087f4f1f31ffd8b405fc2ed13b7e3fc4c4b9b718abf7a78ac3b56e9d230ab5"}, "python": "3.14.7", "platform": "Linux-7.1.8-200.fc44.x86_64-x86_64-with-glibc2.43", "torch": "2.15.0+cpu", "transformers": "5.23.0", "datasets": "5.2.0", "argv": ["/home/hunter/gemmini-sparsity/experiments/accuracy/run_config.py", "--pattern", "1:4", "--seed", "1", "--runs-dir", "runs-retrain25", "--save", "--parent", "/home/hunter/gemmini-sparsity/experiments/accuracy/runs/20261118-232021-mrpc-2_4-s1"]}
+[15:54:23] data train=3668 val=408
+[15:54:25] loaded model from /home/hunter/gemmini-sparsity/experiments/accuracy/checkpoints/20261118-232021-mrpc-2_4-s1
+[15:54:26] nm pruned 1:4: layers=72 kept_frac=0.250000 (before retrain)
+[15:56:27] train epoch=0 step=20/345 loss=0.8776 elapsed=121.3s
+[15:58:28] train epoch=0 step=40/345 loss=0.7572 elapsed=242.0s
+[16:00:26] train epoch=0 step=60/345 loss=0.7168 elapsed=360.4s
+[16:02:26] train epoch=0 step=80/345 loss=0.6997 elapsed=480.1s
+[16:04:23] train epoch=0 step=100/345 loss=0.6770 elapsed=597.4s
+[16:05:51] train epoch=0 done loss=0.6712 secs=685.3
+[16:06:20] train epoch=1 step=120/345 loss=0.6150 elapsed=28.8s
+[16:08:19] train epoch=1 step=140/345 loss=0.5987 elapsed=147.9s
+[16:10:20] train epoch=1 step=160/345 loss=0.6036 elapsed=268.8s
+[16:12:17] train epoch=1 step=180/345 loss=0.6003 elapsed=386.2s
+[16:14:17] train epoch=1 step=200/345 loss=0.5935 elapsed=506.5s
+[16:16:18] train epoch=1 step=220/345 loss=0.6008 elapsed=627.4s
+[16:17:19] train epoch=1 done loss=0.5969 secs=688.0
+[16:18:18] train epoch=2 step=240/345 loss=0.5654 elapsed=59.6s
+[16:20:16] train epoch=2 step=260/345 loss=0.5639 elapsed=177.0s
+[16:22:18] train epoch=2 step=280/345 loss=0.5629 elapsed=299.7s
+[16:24:20] train epoch=2 step=300/345 loss=0.5681 elapsed=420.8s
+[16:26:24] train epoch=2 step=320/345 loss=0.5711 elapsed=545.3s
+[16:28:23] train epoch=2 step=340/345 loss=0.5656 elapsed=664.3s
+[16:28:50] train epoch=2 done loss=0.5632 secs=691.1
+[16:28:50] train total secs=2064.4 steps=345
+[16:28:50] nm verify after retrain 1:4: layers=72 kept_frac=0.250000 OK
+[16:28:50] checkpoint /home/hunter/gemmini-sparsity/experiments/accuracy/checkpoints/20261123-155313-mrpc-1_4-s1
+[16:29:12] RESULT precision=fp32 pattern=1:4 seed=1 accuracy=0.696078 f1=0.808050 n=408
+[16:29:43] int8 quantized layers=72 calib_examples=512
+[16:30:37] RESULT precision=int8 pattern=1:4 seed=1 accuracy=0.656863 f1=0.769737 n=408
+[16:30:37] DONE

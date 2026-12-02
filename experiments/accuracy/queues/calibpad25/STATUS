@@ -1,0 +1,8 @@
+RUNNING started 2026-11-23T15:53:11-05:00
+START 1:4 1 2026-11-23T15:53:11-05:00 avail=9677MB
+END 1:4 1 2026-11-23T16:30:38-05:00 /home/hunter/gemmini-sparsity/experiments/accuracy/runs-retrain25/20261123-155313-mrpc-1_4-s1
+START 1:4 2 2026-11-23T16:30:38-05:00 avail=10218MB
+END 1:4 2 2026-11-23T17:08:48-05:00 /home/hunter/gemmini-sparsity/experiments/accuracy/runs-retrain25/20261123-163040-mrpc-1_4-s2
+START 1:4 3 2026-11-23T17:08:48-05:00 avail=10137MB
+END 1:4 3 2026-11-23T17:46:21-05:00 /home/hunter/gemmini-sparsity/experiments/accuracy/runs-retrain25/20261123-170850-mrpc-1_4-s3
+START 2:8 1 2026-11-23T17:46:21-05:00 avail=10257MB

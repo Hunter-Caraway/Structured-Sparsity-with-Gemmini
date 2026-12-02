@@ -1,0 +1,71 @@
+[16:30:40] run dir /home/hunter/gemmini-sparsity/experiments/accuracy/runs-retrain25/20261123-163040-mrpc-1_4-s2
+[16:30:40] run.info {"model": "bert-base-uncased", "task": "mrpc", "pattern": "1:4", "seed": 2, "parent": "/home/hunter/gemmini-sparsity/experiments/accuracy/runs/20261118-234223-mrpc-2_4-s2", "max_steps": null, "threads": 8, "hparams": {"lr": 2e-05, "batch_size": 32, "epochs": 3, "weight_decay": 0.01, "warmup_ratio": 0.1, "max_grad_norm": 1.0, "max_len": 128, "calib_examples": 512}, "git_head": "be82020a2746867f0a762de32f87d26f3a0ff294", "git_dirty_accuracy_dir": ["M experiments/accuracy/collect.py", " M experiments/accuracy/nm_acc.py", " M experiments/accuracy/run_config.py", " M experiments/accuracy/run_queue.sh", "?? experiments/accuracy/diag/", "?? experiments/accuracy/queues/calibpad/", "?? experiments/accuracy/queues/calibpad25/", "?? experiments/accuracy/reeval/", "?? experiments/accuracy/reeval_int8.py", "?? experiments/accuracy/runs-retrain25/", "?? experiments/accuracy/test_calib.py"], "script_sha256": {"nm_acc.py": "d646eda66f38c7b1febb09e4899a55110a1ee69dd0d212c59bc6994771d32ad5", "run_config.py": "86087f4f1f31ffd8b405fc2ed13b7e3fc4c4b9b718abf7a78ac3b56e9d230ab5"}, "python": "3.14.7", "platform": "Linux-7.1.8-200.fc44.x86_64-x86_64-with-glibc2.43", "torch": "2.15.0+cpu", "transformers": "5.23.0", "datasets": "5.2.0", "argv": ["/home/hunter/gemmini-sparsity/experiments/accuracy/run_config.py", "--pattern", "1:4", "--seed", "2", "--runs-dir", "runs-retrain25", "--save", "--parent", "/home/hunter/gemmini-sparsity/experiments/accuracy/runs/20261118-234223-mrpc-2_4-s2"]}
+Could not reach the Hub ([Errno -3] Temporary failure in name resolution). Using cached commit hash for 'bert-base-uncased'.
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/bert-base-uncased/tree/main/additional_chat_templates
+Retrying in 1s [Retry 1/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/bert-base-uncased/tree/main/additional_chat_templates
+Retrying in 2s [Retry 2/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/bert-base-uncased/tree/main/additional_chat_templates
+Retrying in 4s [Retry 3/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/bert-base-uncased/tree/main/additional_chat_templates
+Retrying in 8s [Retry 4/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/bert-base-uncased/tree/main/additional_chat_templates
+Retrying in 8s [Retry 5/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/bert-base-uncased/tree/main/additional_chat_templates
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/bert-base-uncased/tree/main
+Retrying in 1s [Retry 1/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/bert-base-uncased/tree/main
+Retrying in 2s [Retry 2/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/bert-base-uncased/tree/main
+Retrying in 4s [Retry 3/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/bert-base-uncased/tree/main
+Retrying in 8s [Retry 4/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/bert-base-uncased/tree/main
+Retrying in 8s [Retry 5/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting GET https://huggingface.co/api/models/bert-base-uncased/tree/main
+'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/datasets/nyu-mll/glue/resolve/bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/glue.py
+Retrying in 1s [Retry 1/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/datasets/nyu-mll/glue/resolve/bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/glue.py
+Retrying in 2s [Retry 2/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/datasets/nyu-mll/glue/resolve/bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/glue.py
+Retrying in 4s [Retry 3/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/datasets/nyu-mll/glue/resolve/bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/glue.py
+Retrying in 8s [Retry 4/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/datasets/nyu-mll/glue/resolve/bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/glue.py
+Retrying in 8s [Retry 5/5].
+'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/datasets/nyu-mll/glue/resolve/bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/glue.py
+Using the latest cached version of the dataset since nyu-mll/glue couldn't be found on the Hugging Face Hub
+Found the latest cached dataset configuration 'mrpc' at /home/hunter/.cache/huggingface/datasets/nyu-mll___glue/mrpc/0.0.0/bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c (last modified on Tue Nov 17 14:46:29 2026).
+[16:31:50] data train=3668 val=408
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  33%|███▎      | 66/201 [00:00<00:00, 658.35it/s]Loading weights:  66%|██████▌   | 132/201 [00:00<00:00, 653.13it/s]Loading weights:  99%|█████████▊| 198/201 [00:00<00:00, 654.23it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 663.47it/s]
+[16:31:53] loaded model from /home/hunter/gemmini-sparsity/experiments/accuracy/checkpoints/20261118-234223-mrpc-2_4-s2
+[16:31:53] nm pruned 1:4: layers=72 kept_frac=0.250000 (before retrain)
+[16:33:53] train epoch=0 step=20/345 loss=1.1541 elapsed=119.5s
+[16:35:57] train epoch=0 step=40/345 loss=0.9205 elapsed=243.9s
+[16:37:56] train epoch=0 step=60/345 loss=0.8183 elapsed=362.3s
+[16:39:56] train epoch=0 step=80/345 loss=0.7662 elapsed=483.1s
+[16:41:56] train epoch=0 step=100/345 loss=0.7297 elapsed=603.2s
+[16:43:27] train epoch=0 done loss=0.7156 secs=693.7
+[16:43:58] train epoch=1 step=120/345 loss=0.5694 elapsed=30.8s
+[16:45:59] train epoch=1 step=140/345 loss=0.5820 elapsed=152.2s
+[16:48:02] train epoch=1 step=160/345 loss=0.5739 elapsed=275.3s
+[16:50:04] train epoch=1 step=180/345 loss=0.5686 elapsed=397.5s
+[16:52:09] train epoch=1 step=200/345 loss=0.5675 elapsed=522.0s
+[16:54:14] train epoch=1 step=220/345 loss=0.5722 elapsed=646.8s
+[16:55:13] train epoch=1 done loss=0.5714 secs=706.4
+[16:56:14] train epoch=2 step=240/345 loss=0.5020 elapsed=60.2s
+[16:58:17] train epoch=2 step=260/345 loss=0.5393 elapsed=183.2s
+[17:00:23] train epoch=2 step=280/345 loss=0.5479 elapsed=309.5s
+[17:02:31] train epoch=2 step=300/345 loss=0.5291 elapsed=438.0s
+[17:04:31] train epoch=2 step=320/345 loss=0.5334 elapsed=557.3s
+[17:06:29] train epoch=2 step=340/345 loss=0.5362 elapsed=675.5s
+[17:06:56] train epoch=2 done loss=0.5384 secs=702.3
+[17:06:56] train total secs=2102.4 steps=345
+[17:06:56] nm verify after retrain 1:4: layers=72 kept_frac=0.250000 OK
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.76it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.76it/s]
+[17:06:56] checkpoint /home/hunter/gemmini-sparsity/experiments/accuracy/checkpoints/20261123-163040-mrpc-1_4-s2
+[17:07:19] RESULT precision=fp32 pattern=1:4 seed=2 accuracy=0.703431 f1=0.805153 n=408
+[17:07:51] int8 quantized layers=72 calib_examples=512
+[17:08:46] RESULT precision=int8 pattern=1:4 seed=2 accuracy=0.723039 f1=0.809444 n=408
+[17:08:46] DONE
+/home/hunter/gemmini-sparsity/experiments/accuracy/runs-retrain25/20261123-163040-mrpc-1_4-s2

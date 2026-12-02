@@ -225,16 +225,18 @@ class Int8Linear(nn.Module):
 
 @torch.no_grad()
 def calibrate(model, calib_data, pad_id):
-    """Max |input| per pruned Linear over the calibration set (PTQ, max calibration)."""
+    """Max |input| per pruned Linear over real tokens of the calibration set (PTQ, max calibration)."""
     amax = {}
     hooks = []
+    cur = {}  # attention mask of the batch being run; padding must not set the scale
     for name, lin in pruned_linears(model):
         def h(mod, inp, _out, name=name):
-            v = float(inp[0].abs().max())
+            v = float(inp[0][cur["mask"]].abs().max())
             amax[name] = max(amax.get(name, 0.0), v)
         hooks.append(lin.register_forward_hook(h))
     model.eval()
     for ids, tt, att, _ in batches(calib_data, 64, pad_id):
+        cur["mask"] = att.bool()
         model(input_ids=ids, token_type_ids=tt, attention_mask=att)
     for h in hooks:
         h.remove()
