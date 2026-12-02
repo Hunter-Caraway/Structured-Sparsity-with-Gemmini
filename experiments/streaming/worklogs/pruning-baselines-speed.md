@@ -42,16 +42,21 @@ Plan (spec changelog: unstr_dense at f=0.50 only):
 - NEG: `-DPB_NEG` flips one C element before the check; mutant: `-DPB_MUTANT` drops one kept block (block_skip) / one
   column tile (others). Test-only masks `blocktest_cols` (empty column tiles) and `blocktest_none` for edge and small.
 
+## 2026-12-02 step 3: Spike, commit, server launch
+- Spike (scratch libgemmini `build/spike/nm24`, `--extlib`): logs `experiments/streaming/investigate/runs/20261202-pruning-speed-spike/`
+  (on branch `pruning-baselines`, commit 4653905): `full/` 52 pass (48 programs + 4 test-mask programs), `neg/` 48 of 48 fail
+  the check as required, `mut/` 47 of 48 fail as required (edge_chan_dense_f25 has BN=16, so the "drop one column tile" mutant
+  is a no-op there; expected). `blocktest_cols/none` (empty column tiles, no kept block) pass, so the zero-weight path is covered.
+  Spike cycle numbers are not timing. No shared file touched, so Berkeley's 54 dense tests not re-run (nothing they use changed).
+- Server: stock sim sha256 84c2264a... (same as recorded). Run folder `~/sinv/runs/20261202-143023-prune-speed-srv`,
+  driver pid 1414262 (`pattern_srv_driver.sh`, nohup setsid), QUOTA 12, 48 jobs longest-first, timeout 150M cycles each.
+  STATUS file: `<run folder>/STATUS` (RUNNING / ALL_DONE). Launcher: `experiments/streaming/tools/prune_srv_launch.sh`.
+- Finish estimate [E, not measured]: stock ffn1 two-variant job took 44,621 s (`20261123-145434-nm24-srv/jobs.tsv`); one-variant
+  jobs here are likely about half, so the longest finish ~6-12 h, whole run ~8-14 h; block_skip may be slower.
+
 ## RESUME HERE
-- Done: reading listed above. No files changed except this worklog (uncommitted, untracked).
-- Running: nothing (no server jobs, no local jobs).
-- Findings: bench source + data generator are in this repo (`experiments/streaming/src/stream_bench.c`,
-  `gen/gen_data.py`); stock reference logs already contain `berkeley` cycles per layer.
-- Next steps:
-  1. Read `src/stream_bench.c`, `gen/gen_data.py`, `scripts/build.sh`, `spike_all.sh`, run-flow.sh `pattern` stage
-     (spike + srv parts), `tools/pattern_flow.py`, `tools/pattern_srv_driver.sh`, `worklogs/server.md`.
-  2. Create branch `pruning-baselines` from `current-working-branch` in this repo.
-  3. Write plan here: gen_data masks (unstr / chan / block, top-|w| with lowest-index ties, exact kept count);
-     variants as new run_mask bits or new programs; block_skip design (a) per-block software issue vs (b) compaction
-     + LOOP_WS, pick faster correct one; NEG tests per new check; mutant (block_skip dropping one block).
-  4. Spike all 54 configs + NEG + mutant, then server upload/launch (quota 12, stock sim only), hand back.
+- Done: all code, Spike pass/NEG/mutant, commit 4653905 on `pruning-baselines` (worktree /home/hunter/gemmini-sparsity-pb), launch.
+- Running: server run `~/sinv/runs/20261202-143023-prune-speed-srv` (48 jobs, 12 at once, STATUS file inside).
+- Not yet seen: any verified cycle count (first logs only at job end; edge/small jobs are last in the queue).
+- Next: when STATUS = ALL_DONE, copy folder to `experiments/streaming/investigate/runs/` with checksums verified, parse
+  `<variant> total` lines (accept only `-> verified`), speedup = berkeley_full / variant per layer (same run). A collect script is still to write.
