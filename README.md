@@ -35,13 +35,14 @@ Every number below comes from a verified log; the log or run folder is named und
 ### Speed (Verilator, cycles)
 
 Speedup = Berkeley's dense `LOOP_WS` tiled matmul / our sparse hardware loop (`sparse_loop`), same chip, same build.
+Layers are listed from the most multiply-accumulates (M x K x N) to the fewest.
 
 | Layer (M x K x N) | 2:4 | 4:8 | 8:16 |
 |---|---|---|---|
-| `bert_qkv` (128 x 768 x 768) | 1.24x | 1.14x | 1.09x |
 | `bert_ffn1` (128 x 768 x 3072) | 1.31x | 1.20x | 1.15x |
 | `bert_ffn2` (128 x 3072 x 768) | 1.53x | 1.41x | 1.34x |
 | `rn50_conv` (196 x 2304 x 256) | 1.56x | 1.45x | 1.38x |
+| `bert_qkv` (128 x 768 x 768) | 1.24x | 1.14x | 1.09x |
 | `small` (64 x 256 x 128) | 1.18x | 1.13x | 1.11x |
 | `edge` (36 x 128 x 64) | 1.10x | 1.02x | 1.02x |
 
@@ -62,12 +63,13 @@ Source: `area.txt` in each folder under `experiments/streaming/area/runs/`.
 
 ### Accuracy (BERT-base on GLUE MRPC, 32-bit float, mean of seeds 1-3)
 
-| Model | Accuracy | F1 |
+Change from the dense model, in percentage points (dense: 85.4% accuracy, 89.7% F1).
+
+| Pattern | Accuracy vs dense | F1 vs dense |
 |---|---|---|
-| Dense | 85.4% | 89.7% |
-| 2:4 | 84.7% | 89.3% |
-| 4:8 | 85.2% | 89.5% |
-| 8:16 | 85.5% | 89.8% |
+| 2:4 | −0.7 | −0.4 |
+| 4:8 | −0.2 | −0.2 |
+| 8:16 | +0.2 | +0.1 |
 
 All 72 linear layers in the encoder are pruned, then the model is retrained with the mask fixed. Source:
 `experiments/accuracy/results/mrpc_accuracy.csv` (fp32 rows).
@@ -89,8 +91,8 @@ replace them.
 - **Paper** (due 15 Dec 2026). Abstract, Introduction, Design and Methodology are drafted. Background, Results and
   Conclusion are still to be written.
 - **8-bit integer accuracy.** The calibration fix (max over real tokens, not padding) is done and re-evaluated in
-  `experiments/accuracy/reeval/`. Int8 still runs well below fp32 (mean accuracy: dense 73.8%, 2:4 71.2%, 4:8 77.0%,
-  8:16 76.1%). The cause is a few outlier channels in BERT's feed-forward output that a single per-tensor scale
+  `experiments/accuracy/reeval/`. Int8 still runs well below fp32: dense scores 73.8%, and the sparse models are
+  −2.6 (2:4), +3.3 (4:8) and +2.3 (8:16) points from that, with large seed-to-seed spread. The cause is a few outlier channels in BERT's feed-forward output that a single per-tensor scale
   can't cover (`experiments/streaming/worklogs/accuracy-diag.md`). Choosing and applying a fix is still open.
 - **Area tooling.** The paper's area numbers come from the Nangate45 flow in `experiments/streaming/area/`. The older
   `./run-flow.sh area` step (sky130, `analysis/area.py`) has not been switched over yet.
