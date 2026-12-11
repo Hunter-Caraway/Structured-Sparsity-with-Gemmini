@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Run accuracy configs one at a time (CPU shared with Spike agents). Writes STATUS in this dir's queue folder.
 # Usage: nohup setsid ./run_queue.sh <queue-name> "dense 1" "dense 2" "2:4 1" ... &
+# Env RUNS_DIR=<folder> writes new runs there instead of runs/.
 # Each job is "<pattern> <seed>". Parent run = latest finished non-smoke run of the parent pattern, same seed.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -26,7 +27,8 @@ for job in "$@"; do
   avail_mb=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)
   if (( avail_mb < 3000 )); then fail "$job low RAM ${avail_mb}MB"; fi
   args=(--pattern "$pat" --seed "$seed")
-  case "$pat" in dense|2:4|4:8|8:16) args+=(--save) ;; esac
+  [[ -z "${RUNS_DIR:-}" ]] || args+=(--runs-dir "$RUNS_DIR")  # optional output folder, parents still read from runs/
+  args+=(--save)  # every pattern keeps a checkpoint so int8 changes need no retrain
   ppat="$(parent_of "$pat")"
   if [[ -n "$ppat" ]]; then
     ptag="${ppat/:/_}"

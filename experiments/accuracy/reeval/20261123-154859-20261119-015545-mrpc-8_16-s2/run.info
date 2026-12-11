@@ -1,0 +1,46 @@
+{
+  "model": "bert-base-uncased",
+  "task": "mrpc",
+  "pattern": "8:16",
+  "seed": 2,
+  "max_steps": null,
+  "source_run": "/home/hunter/gemmini-sparsity/experiments/accuracy/runs/20261119-015545-mrpc-8_16-s2",
+  "checkpoint": "/home/hunter/gemmini-sparsity/experiments/accuracy/checkpoints/20261119-015545-mrpc-8_16-s2",
+  "checkpoint_sha256": "238b54b108b7135688bf4899423d8d10644cd57ba7b0e10e214823cdc443db73",
+  "git_head": "be82020a2746867f0a762de32f87d26f3a0ff294",
+  "git_dirty_accuracy_dir": [
+    "M experiments/accuracy/collect.py",
+    " M experiments/accuracy/nm_acc.py",
+    " M experiments/accuracy/run_config.py",
+    " M experiments/accuracy/run_queue.sh",
+    "?? experiments/accuracy/diag/",
+    "?? experiments/accuracy/queues/calibpad/",
+    "?? experiments/accuracy/reeval/",
+    "?? experiments/accuracy/reeval_int8.py",
+    "?? experiments/accuracy/test_calib.py"
+  ],
+  "script_sha256": {
+    "nm_acc.py": "d646eda66f38c7b1febb09e4899a55110a1ee69dd0d212c59bc6994771d32ad5",
+    "reeval_int8.py": "54770a62f304b48d4b2acfa2f29d981b2d06bdc44ce4e1e2d52261902e4ef5d7"
+  },
+  "python": "3.14.7",
+  "platform": "Linux-7.1.8-200.fc44.x86_64-x86_64-with-glibc2.43",
+  "torch": "2.15.0+cpu",
+  "transformers": "5.23.0",
+  "datasets": "5.2.0",
+  "argv": [
+    "reeval_int8.py",
+    "runs/20261117-145622-mrpc-dense-s1",
+    "runs/20261117-152243-mrpc-dense-s2",
+    "runs/20261117-160001-mrpc-dense-s3",
+    "runs/20261118-232021-mrpc-2_4-s1",
+    "runs/20261118-234223-mrpc-2_4-s2",
+    "runs/20261119-000436-mrpc-2_4-s3",
+    "runs/20261119-002645-mrpc-4_8-s1",
+    "runs/20261119-004854-mrpc-4_8-s2",
+    "runs/20261119-011104-mrpc-4_8-s3",
+    "runs/20261119-013323-mrpc-8_16-s1",
+    "runs/20261119-015545-mrpc-8_16-s2",
+    "runs/20261119-021807-mrpc-8_16-s3"
+  ]
+}

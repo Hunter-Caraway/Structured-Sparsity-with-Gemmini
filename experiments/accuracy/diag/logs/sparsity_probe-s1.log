@@ -1,0 +1,20 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 7288.51it/s]
+[14:26:33] CKPT dense s1 20261117-145622-mrpc-dense-s1: recorded fp32 acc=0.843137; re-eval acc=0.843137 f1=0.890411 pred_pos=0.748; non-pruned params zero_frac=0.00e+00
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 37/201 [00:00<00:00, 310.51it/s]Loading weights:  57%|█████▋    | 114/201 [00:00<00:00, 542.49it/s]Loading weights:  85%|████████▍ | 170/201 [00:00<00:00, 494.70it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 520.47it/s]
+[14:26:59] CKPT 2:4 s1 20261118-232021-mrpc-2_4-s1: recorded fp32 acc=0.848039; re-eval acc=0.848039 f1=0.895623 pred_pos=0.772; non-pruned params zero_frac=0.00e+00
+[14:26:59] CKPT 2:4 per-layer kept frac min=0.500000 max=0.500000 (target 0.5), N:M check OK
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 39/201 [00:00<00:00, 388.65it/s]Loading weights:  39%|███▉      | 78/201 [00:00<00:00, 372.47it/s]Loading weights:  66%|██████▌   | 133/201 [00:00<00:00, 445.65it/s]Loading weights:  89%|████████▊ | 178/201 [00:00<00:00, 415.60it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 464.75it/s]
+[14:27:27] CKPT 4:8 s1 20261119-002645-mrpc-4_8-s1: recorded fp32 acc=0.838235; re-eval acc=0.838235 f1=0.886207 pred_pos=0.738; non-pruned params zero_frac=0.00e+00
+[14:27:27] CKPT 4:8 per-layer kept frac min=0.500000 max=0.500000 (target 0.5), N:M check OK
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 6732.32it/s]
+[14:27:57] CKPT 8:16 s1 20261119-013323-mrpc-8_16-s1: recorded fp32 acc=0.855392; re-eval acc=0.855392 f1=0.898799 pred_pos=0.745; non-pruned params zero_frac=0.00e+00
+[14:27:57] CKPT 8:16 per-layer kept frac min=0.500000 max=0.500000 (target 0.5), N:M check OK
+[14:28:28] ONESHOT dense->2:4 s1: kept frac per layer min=0.500000 max=0.500000; energy kept qkv=0.871 attn_out=0.868 ffn_in=0.869 ffn_out=0.878; fp32 acc=0.343137 f1=0.075862 pred_pos=0.027
+[14:28:56] ONESHOT dense->4:8 s1: kept frac per layer min=0.500000 max=0.500000; energy kept qkv=0.899 attn_out=0.897 ffn_in=0.898 ffn_out=0.905; fp32 acc=0.514706 f1=0.456044 pred_pos=0.208
+[14:29:23] ONESHOT dense->8:16 s1: kept frac per layer min=0.500000 max=0.500000; energy kept qkv=0.915 attn_out=0.913 ffn_in=0.913 ffn_out=0.920; fp32 acc=0.659314 f1=0.686230 pred_pos=0.402
+[14:29:50] ONESHOT 2:4->1:4 s1: kept frac per layer min=0.250000 max=0.250000; energy kept qkv=0.717 attn_out=0.713 ffn_in=0.714 ffn_out=0.731; fp32 acc=0.316176 f1=0.000000 pred_pos=0.000
+[14:30:18] ONESHOT 4:8->2:8 s1: kept frac per layer min=0.250000 max=0.250000; energy kept qkv=0.747 attn_out=0.743 ffn_in=0.743 ffn_out=0.760; fp32 acc=0.316176 f1=0.000000 pred_pos=0.000
+[14:30:48] ONESHOT 8:16->4:16 s1: kept frac per layer min=0.250000 max=0.250000; energy kept qkv=0.765 attn_out=0.760 ffn_in=0.761 ffn_out=0.778; fp32 acc=0.316176 f1=0.000000 pred_pos=0.000
+[14:31:15] ONESHOT dense->1:4 s1: kept frac per layer min=0.250000 max=0.250000; energy kept qkv=0.625 attn_out=0.619 ffn_in=0.620 ffn_out=0.641; fp32 acc=0.316176 f1=0.000000 pred_pos=0.000
+[14:31:15] END

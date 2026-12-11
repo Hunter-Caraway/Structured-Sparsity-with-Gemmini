@@ -85,7 +85,7 @@ Approvals (user, 2026-11-17): yosys in its own server conda env; Nangate45 + sky
 |---|---|---|
 | 20261123-151810-GemminiNMRocketConfig-nangate45-area | nm24 | running (launched 15:18) |
 | 20261123-151810-GemminiNMRocketConfig-nangate45-area | nm24 | DONE (server STATUS; yosys_wall_s=30125, run.info); fetched 2026-12-01 to `area/runs/`, sha256sum -c OK |
-| 20261201-150231-GemminiNM48RocketConfig-nangate45-area | nm48 | running (launched 2026-12-01 15:02, nohup setsid, 0 sims on box) |
+| 20261201-150231-GemminiNM48RocketConfig-nangate45-area | nm48 | DONE (STATUS DONE); fetched 2026-12-02 to `area/runs/`, sha256sum -c OK (fetch_area.sh rc 0) |
 
 ## nm24 result (2026-12-01)
 `parse_area.py --compare runs/20261117-145438-GemminiRocketConfig-nangate45-area runs/20261123-151810-GemminiNMRocketConfig-nangate45-area` rc 0, from the two area.txt files:
@@ -99,8 +99,24 @@ ExecuteController 552401.4 -> 634422.2; LoopMatmul 52718.3 -> 67982.4; new LoopM
   Output: `launched ~/area/runs/20261201-150653-GemminiNM816RocketConfig-nangate45-area (core 12, sims 0, MemAvailable 29169068 kB)`.
 - `taskset -cp` check ~60 s later: nm816 area_remote.sh/xargs/sv2v on core 12; nm48 area_remote.sh/yosys (+yosys-abc) on core 13. sv2v running for nm816.
 - Flow files were re-uploaded (identical sha) while nm48 area_remote.sh was running; no effect expected.
-| 20261201-150653-GemminiNM816RocketConfig-nangate45-area | nm816 | running (launched 2026-12-01 15:06, core 12) |
+| 20261201-150653-GemminiNM816RocketConfig-nangate45-area | nm816 | DONE (STATUS DONE); fetched 2026-12-02 to `area/runs/`, sha256sum -c OK (fetch_area.sh rc 0) |
+
+## nm48 / nm816 result (2026-12-02)
+`parse_area.py --compare` with base stock + nm24 + nm48 + nm816, rc 0 (laptop, from `experiments/streaming/area/`; no compare-output file convention, numbers recorded here). Each row from the run's `area.txt` under `experiments/streaming/area/runs/<run>/`.
+| config | logic um^2 | vs stock | flops | vs stock | cells | SRAM bits | area.txt run |
+|---|---|---|---|---|---|---|---|
+| stock | 1547317.2 | 0 | 98889 | 0 | 996536 | 2621440 | 20261117-145438-GemminiRocketConfig-nangate45-area |
+| nm24 | 1645040.6 | +6.32% | 111643 | +12.90% | 1036310 | 2621440 | 20261123-151810-GemminiNMRocketConfig-nangate45-area |
+| nm48 | 1718626.5 | +11.07% | 122583 | +23.96% | 1064960 | 2621440 | 20261201-150231-GemminiNM48RocketConfig-nangate45-area |
+| nm816 | 1839468.5 | +18.88% | 141855 | +43.45% | 1116354 | 2621440 | 20261201-150653-GemminiNM816RocketConfig-nangate45-area |
+Key modules (um^2, stock / nm24 / nm48 / nm816, same area.txt files):
+- ExecuteController 552401.4 / 634422.2 / 707679.2 / 829052.6 (flops 36457 / 48872 / 59812 / 79084).
+- LoopMatmul 52718.3 / 67982.4 / 68318.6 / 67693.5.
+- LoopMatmulLdIdx - / 1430.8 / 1448.6 / 1406.9.
+- Mesh 478912.3 / 524604.7 / 580579.6 / 687967.0; PE_256 (x256 Tile) 386581.0 / 401221.6 / 418518.0 / 450182.7.
+- Scratchpad 471715.1 / 471732.6 / 471732.6 / 471732.6 (unchanged beyond nm24 +17.5).
+Sanity: SRAM bits equal in all four; no module missing; logic/flops/Mesh/ExecuteController rise monotonically nm24 < nm48 < nm816. Only nm816 LoopMatmul (67693.5) is below nm48 (68318.6), -0.9%, with identical flops (2741), so synthesis noise in logic (LoopMatmulExecute 13379.8 vs 13498.2), not a missing module.
 
 ## RESUME HERE
-Running (server): nm48 `~/area/runs/20261201-150231-GemminiNM48RocketConfig-nangate45-area` (core 13) and nm816 `~/area/runs/20261201-150653-GemminiNM816RocketConfig-nangate45-area` (core 12).
-Next: wait for both STATUS DONE (check yosys.log/STATUS, not a tight poll), `fetch_area.sh <run name>` each, then 4-way `parse_area.py --compare` (stock `runs/20261117-145438-GemminiRocketConfig-nangate45-area`, nm24, nm48, nm816).
+Done: nm48 and nm816 area runs fetched and checksum-verified; 4-way compare rc 0; results in section above. No server work running.
+Next: user decides whether to put these in the README results table / paper (not touched). sky130hd area runs not started.

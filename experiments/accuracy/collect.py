@@ -6,6 +6,7 @@ result.json and SHA256SUMS. Exits non-zero on an unfinished run, a checksum mism
 RESULT line, or an N:M verify line missing for a sparse run. Smoke runs (runs/smoke/) and runs/failed/ are never read.
 """
 
+import argparse
 import csv
 import hashlib
 import json
@@ -37,11 +38,16 @@ def check_sums(run):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--runs", type=Path, default=RUNS, help="folder of finished run dirs (default runs/)")
+    ap.add_argument("--out", type=Path, default=OUT, help="CSV to write (default results/mrpc_accuracy.csv)")
+    args = ap.parse_args()
+    runs_dir, out = args.runs.resolve(), args.out.resolve()
     rows = []
     for name in SKIP:
-        if (RUNS / name).is_dir():
-            print(f"collect.py: skipping {RUNS / name}", file=sys.stderr)
-    for run in sorted(p for p in RUNS.iterdir() if p.is_dir() and p.name not in SKIP):
+        if (runs_dir / name).is_dir():
+            print(f"collect.py: skipping {runs_dir / name}", file=sys.stderr)
+    for run in sorted(p for p in runs_dir.iterdir() if p.is_dir() and p.name not in SKIP):
         if not (run / "DONE").is_file():
             die(f"{run}: no DONE (unfinished or failed run; move it out of runs/ or finish it)")
         check_sums(run)
@@ -77,12 +83,12 @@ def main():
     dup = {k for k in keys if keys.count(k) > 1}
     if dup:
         die(f"duplicate runs for {sorted(dup)}; keep one per pattern/seed in runs/")
-    OUT.parent.mkdir(exist_ok=True)
-    with open(OUT, "w", newline="") as f:
+    out.parent.mkdir(exist_ok=True)
+    with open(out, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=COLS)
         w.writeheader()
         w.writerows(rows)
-    print(f"wrote {len(rows)} rows to {OUT}")
+    print(f"wrote {len(rows)} rows to {out}")
 
 
 if __name__ == "__main__":

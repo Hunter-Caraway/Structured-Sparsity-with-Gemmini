@@ -1,0 +1,35 @@
+{
+  "model": "bert-base-uncased",
+  "task": "mrpc",
+  "pattern": "8:16",
+  "seed": 1,
+  "pct_kept": 0.5,
+  "epochs": 3,
+  "max_steps": null,
+  "source_run": "/home/hunter/gemmini-sparsity/experiments/accuracy/runs/20261119-013323-mrpc-8_16-s1",
+  "reeval": true,
+  "recorded_eval": {
+    "fp32": {
+      "accuracy": 0.8553921568627451,
+      "f1": 0.8987993138936535,
+      "n": 408
+    },
+    "int8": {
+      "accuracy": 0.7598039215686274,
+      "f1": 0.804,
+      "n": 408
+    }
+  },
+  "eval": {
+    "fp32": {
+      "accuracy": 0.8553921568627451,
+      "f1": 0.8987993138936535,
+      "n": 408
+    },
+    "int8": {
+      "accuracy": 0.7598039215686274,
+      "f1": 0.804,
+      "n": 408
+    }
+  }
+}

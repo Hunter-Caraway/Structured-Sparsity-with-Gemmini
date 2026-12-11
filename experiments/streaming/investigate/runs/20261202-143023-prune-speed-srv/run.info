@@ -1,0 +1,14 @@
+stamp=20261202-143023-prune-speed-srv
+purpose=pruning-baselines speed half (worklogs/pruning-baselines-spec.md): berkeley, unstr_dense f50, block_skip, chan_dense x f 75/50/25, 6 layers
+host=AI-1769.floridapoly.org 6.12.0-211.68.1.el10_2.x86_64 nproc=16
+quota=12 (QUOTA file; the driver never starts a job while 12 simulator-chip* processes run)
+git.gemmini-sparsity=4653905d7d59436594154b20948936c5c51fd7c8 branch=pruning-baselines
+git.gemmini-rocc-tests=2ad1fd36a7f850b256afefccd4b9d689357ec97b (headers only; no change made)
+prune_bench.c.sha256=ebda1b30e7629b8fef87b7eb5d235032b596476a4fec8493af7bc6ac196f8554
+prune_kernels.h.sha256=c2158028f0952071087092223130353a93797abb310bb18ecdd1cfa8966f2e2c
+gen_prune.py.sha256=1501a160727c094406471ae6860657e50906cb83d6950c2fe27a7608b711ad2b
+prune_build.sh.sha256=705ce656d898550c6d9b9acaaefd70b7a40e8c588aa1114b47c56e9e336718a4
+sim.stock=GemminiRocketConfig sha256=84c2264ab08524b8e6b6f822b53ebb8613e381219e5ccb8144ad9cc9543b75e4 (recorded stock build: 84c2264ab08524b8e6b6f822b53ebb8613e381219e5ccb8144ad9cc9543b75e4)
+timeout_cycles=150000000 per job
+runner=tools/pattern_srv_driver.sh (simulator called directly with make run-binary-fast LOADMEM=1 arguments)
+programs=built on the laptop by scripts/prune_build.sh, Spike pass logs in investigate/runs/20261202-pruning-speed-spike; sha256 in bin.sha256

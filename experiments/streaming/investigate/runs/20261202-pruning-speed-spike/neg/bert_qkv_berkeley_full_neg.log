@@ -1,0 +1,12 @@
+prunebench: layer=bert_qkv tag=full variant=berkeley M=128 K=768 N=768 BN=768 TI=8 TJ=4 data_seed=20261110
+poison reaches all of C (98304 values)
+berkeley      total       3214  cpu_issue_done       3212 | ex_active=29232 rdma_active=32896 wdma_active=37133 load_active=32790 store_active=35479 rs_full=32532 loop_matmul_active=35586 rdma_bytes=1
+berkeley mismatch at (64,767): got -181391 want -181392
+berkeley check: hash 0xe002997cab2c784e expected 0x1d0947b7ab2c784e, sampled rows 7/8 -> MISMATCH
+berkeley overhead (untimed): poison 5129  evict_l2 14351  check 251596 cycles
+sbench end cycle 1100032
+sbench FAILED (0 of 1 runs verified)
+Gemmini extension configured with:
+    dim = 16
+    n:m sparsity = 2:4
+*** FAILED *** (tohost = 1)

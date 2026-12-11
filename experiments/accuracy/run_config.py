@@ -35,6 +35,7 @@ def main():
     ap.add_argument("--threads", type=int, default=8)
     ap.add_argument("--max-steps", type=int, help="smoke test: stop training after this many steps")
     ap.add_argument("--save", action="store_true", help="save checkpoint (needed if this run is a parent)")
+    ap.add_argument("--runs-dir", default="runs", help="output folder under this dir (default runs)")
     ap.add_argument("--tag", help="run folder tag (default derived from pattern/seed)")
     args = ap.parse_args()
 
@@ -47,7 +48,7 @@ def main():
     nm = PATTERNS[args.pattern]
     pat_tag = args.pattern.replace(":", "_")
     tag = args.tag or f"mrpc-{pat_tag}-s{args.seed}" + ("-smoke" if args.max_steps else "")
-    root = HERE / "runs" / ("smoke" if args.max_steps else "")
+    root = HERE / args.runs_dir / ("smoke" if args.max_steps else "")
     run = root / f"{datetime.datetime.now():%Y%m%d-%H%M%S}-{tag}"
     run.mkdir(parents=True, exist_ok=False)
     logf = open(run / "train.log", "w", buffering=1)

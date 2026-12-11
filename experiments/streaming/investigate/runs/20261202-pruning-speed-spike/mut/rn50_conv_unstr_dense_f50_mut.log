@@ -1,0 +1,12 @@
+prunebench: layer=rn50_conv tag=unstr_f50 variant=unstr_dense M=196 K=2304 N=256 BN=256 TI=8 TJ=4 data_seed=20261113
+poison reaches all of C (50176 values)
+unstr_dense   total       3715  cpu_issue_done       3713 | ex_active=43476 rdma_active=42465 wdma_active=40020 load_active=43096 store_active=46542 rs_full=46653 loop_matmul_active=43803 rdma_bytes=4
+unstr_dense mismatch at (0,240): got 1515870810 want 257236
+unstr_dense check: hash 0xe4801fcab57dd2db expected 0x9e3e880bcede9156, sampled rows 0/8 -> MISMATCH
+unstr_dense overhead (untimed): poison 3106  evict_l2 14351  check 135132 cycles
+sbench end cycle 595031
+sbench FAILED (0 of 1 runs verified)
+Gemmini extension configured with:
+    dim = 16
+    n:m sparsity = 2:4
+*** FAILED *** (tohost = 1)

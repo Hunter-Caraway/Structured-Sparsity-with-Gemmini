@@ -1,0 +1,16 @@
+(set -o pipefail &&  /home/ai-user/chipyard/sims/verilator/simulator-chipyard.harness-GemminiRocketConfig +permissive +dramsim +dramsim_ini_dir=/home/ai-user/chipyard/generators/testchipip/src/main/resources/dramsim2_ini +max-cycles=150000000  +verilator+seed+1 +loadmem=/home/ai-user/sinv/runs/20261202-143023-prune-speed-srv/bin/small_chan_dense_f25-baremetal  +permissive-off /home/ai-user/sinv/runs/20261202-143023-prune-speed-srv/bin/small_chan_dense_f25-baremetal </dev/null)
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 15363' or larger
+[UART] UART0 is here (stdin/stdout).
+== Loading device model file '/home/ai-user/chipyard/generators/testchipip/src/main/resources/dramsim2_ini/DDR3_micron_64M_8B_x4_sg15.ini' == 
+== Loading system model file '/home/ai-user/chipyard/generators/testchipip/src/main/resources/dramsim2_ini/system.ini' == 
+===== MemorySystem 0 =====
+CH. 0 TOTAL_STORAGE : 4096MB | 1 Ranks | 16 Devices per rank
+DRAMSim2 Clock Frequency =666666666Hz, CPU Clock Frequency=500000000Hz
+prunebench: layer=small tag=chan_f25 variant=chan_dense M=64 K=256 N=128 BN=32 TI=4 TJ=2 data_seed=20261109
+poison reaches all of C (2048 values)
+chan_dense    total       6209  cpu_issue_done       6207 | ex_active=2724 rdma_active=3618 wdma_active=681 load_active=2184 store_active=650 rs_full=6078 loop_matmul_active=4818 rdma_bytes=81920
+chan_dense check: hash 0x33e0f32887221701 expected 0x33e0f32887221701, sampled rows 8/8 -> verified
+chan_dense overhead (untimed): poison 4679  evict_l2 339294  check 63947 cycles
+sbench end cycle 496429
+sbench passed (1 of 1 runs verified)
+- /home/ai-user/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish
