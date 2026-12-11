@@ -1,49 +1,108 @@
 # Structured Sparsity with Gemmini
 
-Adding 2:4 and 4:8 structured (N:M) sparsity to UC Berkeley's [Gemmini](https://github.com/ucb-bar/gemmini)
+Adding 2:4, 4:8 and 8:16 structured (N:M) sparsity to UC Berkeley's [Gemmini](https://github.com/ucb-bar/gemmini)
 AI accelerator in [Chipyard](https://github.com/ucb-bar/chipyard), and measuring it in cycle-accurate RTL
-simulation (Verilator) against Berkeley's unmodified design.
+simulation (Verilator) against Berkeley's unmodified design. The write-up is a research paper due 15 December 2026.
 
 ## What this accomplishes
 
-In N:M sparsity, every group of M weights keeps only N non-zero values (2 of every 4, or 4 of every 8). The
-weights can then be stored compressed at half size, with small "position notes" (indexes) saying which values
-were kept. In principle, the hardware does half the multiplications.
+In N:M sparsity, every group of M weights keeps only N non-zero values (2 of every 4, 4 of every 8, or 8 of every
+16). The kept weights are stored compressed at half size, with a few index bits each saying which values were kept,
+so the hardware does half the multiplications.
 
 This project:
 
-- **Adds a sparse weight-stationary mode to Gemmini's RTL.** Each processing element gets index registers and an
-  M:1 mux that picks the right input activation for each kept weight. The indexes are sent with a new
-  `NM_META_CMD` instruction (funct 26) into a 4-deep FIFO, and sparse mode is switched on with `config_ex`
-  rs1[10]. There are two new chip configs: `GemminiNMRocketConfig` (2:4) and `GemminiNM48RocketConfig` (4:8).
-- **Adds a functional model of the sparse mode to Spike** (Gemmini's `libgemmini` extension). Two known
-  differences from the RTL (the a_hi address stride and the 4-tile index-queue limit) are being fixed. It also
-  initializes more of `gemmini_state_t` in `reset`; some fields are still left uninitialized and are being fixed.
-- **Adds software and tests.** `gemmini_nm.h` holds the prune/compress/pack helpers and the sparse-mode
-  wrappers. The new tests are `nm_sparse_{sw,matmul,debug,perf}`, and the fair benchmark is
-  `verification/fair_perf.c`.
-- **Measures it against Berkeley's design.** The benchmark (`verification/fair_perf.c`) runs the same matmul on
-  Berkeley's chip and ours, and checks every output against a CPU reference.
+- **Adds a sparse weight-stationary mode to Gemmini's RTL.** Each processing element holds index bits with its
+  weight and an M:1 mux that picks the matching input activation. Sparse mode is switched on with `config_ex`
+  rs1[10]. There are three new chip configs: `GemminiNMRocketConfig` (2:4), `GemminiNM48RocketConfig` (4:8) and
+  `GemminiNM816RocketConfig` (8:16). Dense builds generate none of the new hardware.
+- **Adds instructions that keep the sparse mode fed.** `NM_META_CMD` (funct 26) pushes, clears or loads index tiles
+  into a 4-deep FIFO; `LOAD_IDX` (funct 27) and `LOOP_WS_CONFIG_NM` (funct 28) let Gemmini's `LOOP_WS` hardware
+  loop run sparse layers (flag: `LOOP_WS` rs1[3]). A bank-split scratchpad layout puts the two activation halves in
+  different banks, so both are read in the same cycle.
+- **Adds a matching functional model to Spike** (Gemmini's `libgemmini` extension).
+- **Adds software and tests.** `gemmini_nm.h` holds the prune/compress/pack helpers, the sparse-mode wrappers and
+  the scratchpad tiler. Tests: `nm_sparse_{sw,matmul,debug,perf,loop,protocol,spad}`, plus negative (NEG) tests
+  that must trigger every new assert.
+- **Measures it against Berkeley's design**, on six real layer sizes, with every output checked against a CPU
+  reference.
 
-### Results: withdrawn, re-run pending
+## Results
 
-The cycle-count results previously published here have been **withdrawn**. A code review found problems in how
-they were measured:
+Every number below comes from a verified log; the log or run folder is named under each table. Server runs are under
+`experiments/streaming/investigate/runs/`.
 
-- **Different programs:** the comparison with Berkeley's chip used two different builds of the benchmark. Code
-  placement alone changes the timings by several percent.
-- **Cold caches:** each timed run included the processor's first-time instruction-cache misses, and these affect
-  the sparse runs more.
-- **Random starting state:** the "same cycle count as Berkeley with sparsity off" match depended on each
-  simulator's random initial state.
+### Speed (Verilator, cycles)
 
-The benchmark, the tests and the tooling are being fixed. New results will be published here only after a full
-re-run with the corrected benchmark, run across several random seeds. Until then, please don't cite any earlier
-numbers from this project, including the 1.44× / 1.36× figures in older drafts.
+Speedup = Berkeley's dense `LOOP_WS` tiled matmul / our sparse hardware loop (`sparse_loop`), same chip, same build.
+Layers are listed from the most multiply-accumulates (M x K x N) to the fewest.
 
-**Pattern comparison** (`verification/pattern_fidelity.py`; not a timing result): on synthetic Gaussian and
-Laplace weights, 4:8 keeps 90–94% of the weights' energy (sum of squares), 2:4 keeps 87–92%, and NVIDIA's paired
-4:8 keeps 79–86%.
+| Layer (M x K x N) | 2:4 | 4:8 | 8:16 |
+|---|---|---|---|
+| `bert_ffn1` (128 x 768 x 3072) | 1.31x | 1.20x | 1.15x |
+| `bert_ffn2` (128 x 3072 x 768) | 1.53x | 1.41x | 1.34x |
+| `rn50_conv` (196 x 2304 x 256) | 1.56x | 1.45x | 1.38x |
+| `bert_qkv` (128 x 768 x 768) | 1.24x | 1.14x | 1.09x |
+| `small` (64 x 256 x 128) | 1.18x | 1.13x | 1.11x |
+| `edge` (36 x 128 x 64) | 1.10x | 1.02x | 1.02x |
+
+Source: `summary.md` in `20261117-145939-nm24-flow`, `20261123-143835-nm48-flow` and `20261123-144244-nm816-flow`
+(logs in `20261123-145434-nm24-srv`, `20261123-150442-nm48-srv`, `20261123-151155-nm816-srv`). Seed 1, 150M cycle
+limit, DRAMSim2 memory model.
+
+### Area (Yosys + Nangate45, standard-cell logic only, SRAM macros excluded)
+
+| Chip | Logic area (um^2) | vs stock | Flip-flops |
+|---|---|---|---|
+| Stock (Berkeley) | 1,547,317 | - | 98,889 |
+| 2:4 | 1,645,041 | +6.3% | 111,643 |
+| 4:8 | 1,718,627 | +11.1% | 122,583 |
+| 8:16 | 1,839,468 | +18.9% | 141,855 |
+
+Source: `area.txt` in each folder under `experiments/streaming/area/runs/`.
+
+### Accuracy (BERT-base on GLUE MRPC, 32-bit float, mean of seeds 1-3)
+
+Change from the dense model, in percentage points (dense: 85.4% accuracy, 89.7% F1).
+
+| Pattern | Accuracy vs dense | F1 vs dense |
+|---|---|---|
+| 2:4 | −0.7 | −0.4 |
+| 4:8 | −0.2 | −0.2 |
+| 8:16 | +0.2 | +0.1 |
+
+All 72 linear layers in the encoder are pruned, then the model is retrained with the mask fixed. Source:
+`experiments/accuracy/results/mrpc_accuracy.csv` (fp32 rows).
+
+### Tests (Verilator, each sparse chip)
+
+- Berkeley's 54 dense tests: 52 pass. `global_average` and `gemmini_counter` also fail on Berkeley's own chip
+  (`experiments/streaming/worklogs/berkeley-issues.md`).
+- Our sparse tests: 6 of 6 pass. NEG asserts: 32 of 32 fire with the expected message.
+
+Source: the three `*-flow/summary.md` files above.
+
+**Withdrawn:** the earlier `fair_perf` results (including the 1.44x / 1.36x figures in older drafts) were measured
+with different program builds, cold instruction caches and seed-dependent state. Don't cite them. The results above
+replace them.
+
+## In progress
+
+- **Paper** (due 15 Dec 2026). Abstract, Introduction, Design and Methodology are drafted. Background, Results and
+  Conclusion are still to be written.
+- **8-bit integer accuracy.** The calibration fix (max over real tokens, not padding) is done and re-evaluated in
+  `experiments/accuracy/reeval/`. Int8 still runs well below fp32: dense scores 73.8%, and the sparse models are
+  −2.6 (2:4), +3.3 (4:8) and +2.3 (8:16) points from that, with large seed-to-seed spread. The cause is a few outlier channels in BERT's feed-forward output that a single per-tensor scale
+  can't cover (`experiments/streaming/worklogs/accuracy-diag.md`). Choosing and applying a fix is still open.
+- **Area tooling.** The paper's area numbers come from the Nangate45 flow in `experiments/streaming/area/`. The older
+  `./run-flow.sh area` step (sky130, `analysis/area.py`) has not been switched over yet.
+
+## Future work (not in the paper)
+
+- Comparison against other pruning methods (unstructured, channel and block) on Berkeley's chip. Speed runs are
+  recorded in `experiments/streaming/results/prune_speed.csv`; the accuracy runs have not been done.
+- 25% patterns (1:4, 2:8, 4:16). The hardware supports only N = M/2, and the first accuracy runs underfit at 75%
+  pruning (`accuracy-diag.md`).
 
 ## Credit: what's Berkeley's and what's ours
 
@@ -65,10 +124,10 @@ branch point is ours:
 
 | Repo | What we added or changed (diff vs. Berkeley's base commit) |
 |---|---|
-| `gemmini` (from `8c3f9923`) | +277/−20 lines in 10 Scala files: sparse mode in `PE`, `Tile`, `Mesh`, `MeshWithDelays`; index FIFO and `NM_META_CMD` in `ExecuteController`/`Controller`/`GemminiISA`; `GemminiNMRocketConfig` and `GemminiNM48RocketConfig` |
-| `libgemmini` (from `ea8f7ed`) | +156/−27 lines in `gemmini.cc` / `gemmini.h`: the Spike model of sparse mode, and the `gemmini_state_t::reset` fix |
-| `gemmini-rocc-tests` (from `7c540b3`) | 886 new lines: `include/gemmini_nm.h` and the `bareMetalC/nm_sparse_{sw,matmul,debug,perf}.c` tests |
-| This repo | Benchmarks (`verification/fair_perf.c`, `berkeley_dense_perf.c`), the verification and analysis scripts, `run-flow.sh`, and setup notes |
+| `gemmini` (from `8c3f9923`) | 14 commits, +1091/−72 lines: sparse mode in `PE`, `Tile`, `Mesh`, `MeshWithDelays`; index FIFO, index loader and the new commands in `ExecuteController`/`Controller`/`GemminiISA`/`LoadController`/`ReservationStation`; the sparse hardware loop and bank-split layout in `LoopMatmul`; the 2:4, 4:8 and 8:16 configs |
+| `libgemmini` (from `ea8f7ed`) | 8 commits, +446/−52 lines in `gemmini.cc`, `gemmini.h`, `Makefile`: the Spike model of everything above |
+| `gemmini-rocc-tests` (from `7c540b3`) | 8 commits, +2435/−1 lines: `include/gemmini_nm.h` and the `bareMetalC/nm_sparse_*.c` tests |
+| This repo | Benchmarks, the verification and analysis scripts, `run-flow.sh`, worklogs, recorded runs and setup notes |
 
 To see exactly what we changed, compare against Berkeley's base, for example
 `git diff 8c3f9923 sparse-nm` in the gemmini fork.
@@ -78,16 +137,12 @@ To see exactly what we changed, compare against Berkeley's base, for example
 ### 0. Quick checks (no Chipyard needed, seconds)
 
 ```bash
-git clone https://github.com/Hunter-Caraway/Structured-4-8-Sparsity-with-Gemmini.git
-cd Structured-4-8-Sparsity-with-Gemmini
+git clone https://github.com/Hunter-Caraway/Structured-Sparsity-with-Gemmini.git
+cd Structured-Sparsity-with-Gemmini
 pip install numpy pandas matplotlib
 python3 verification/independent_math_check.py  # sparse math == dense math in numpy, with fault injection
 python3 verification/pattern_fidelity.py        # share of weight energy kept by 2:4, 4:8, paired 4:8
 ```
-
-`verify_all.py`, `compare_runs.py`, `paper_data.py` and the `analysis/` scripts read run folders under
-`verification/runs/` (default: the newest fair run). Until the re-run produces one, they stop with a message and
-exit code 2.
 
 ### 1. Install Chipyard
 
@@ -104,8 +159,8 @@ starts from the commit that Chipyard 1.14.0 pins, so Berkeley's full history (an
 
 | Fork | Upstream | Branched from | Changes |
 |---|---|---|---|
-| [`Hunter-Caraway/gemmini`](https://github.com/Hunter-Caraway/gemmini/tree/sparse-nm) | `ucb-bar/gemmini` | `8c3f9923` | RTL: sparse PE mode, index FIFO, `NM_META_CMD`, 2:4 / 4:8 configs |
-| [`Hunter-Caraway/libgemmini`](https://github.com/Hunter-Caraway/libgemmini/tree/sparse-nm) | `ucb-bar/libgemmini` | `ea8f7ed` | Spike functional model of the sparse mode + `reset` bug fix |
+| [`Hunter-Caraway/gemmini`](https://github.com/Hunter-Caraway/gemmini/tree/sparse-nm) | `ucb-bar/gemmini` | `8c3f9923` | RTL: sparse PE mode, index FIFO and loader, sparse `LOOP_WS`, 2:4 / 4:8 / 8:16 configs |
+| [`Hunter-Caraway/libgemmini`](https://github.com/Hunter-Caraway/libgemmini/tree/sparse-nm) | `ucb-bar/libgemmini` | `ea8f7ed` | Spike functional model of the sparse mode |
 | [`Hunter-Caraway/gemmini-rocc-tests`](https://github.com/Hunter-Caraway/gemmini-rocc-tests/tree/sparse-nm) | `ucb-bar/gemmini-rocc-tests` | `7c540b3` | `gemmini_nm.h` helpers + `nm_sparse_*` tests |
 
 The `gemmini` branch points its `libgemmini` and `gemmini-rocc-tests` submodules at the other two forks, so one
@@ -122,53 +177,37 @@ git submodule update --init software/libgemmini software/gemmini-rocc-tests
 ### 3. Build and run with `run-flow.sh`
 
 Everything goes through one script (run `./run-flow.sh` alone to list every step). Set `CHIPYARD_DIR` if
-Chipyard isn't at `~/chipyard`.
+Chipyard isn't at `~/chipyard`. Patterns are `nm24`, `nm48` and `nm816`.
 
 ```bash
-./run-flow.sh check          # tools, simulators, branches, python
-./run-flow.sh spike-lib      # build + install the Gemmini Spike extension (2:4; `spike-lib nm48` for 4:8)
-./run-flow.sh tests          # build gemmini-rocc-tests, plus nm_sparse_*_24 / _48 with explicit -DNM_N/-DNM_M
-./run-flow.sh fair-build     # build the fair benchmark and check each program's N:M
-./run-flow.sh spike          # quick functional tests on Spike (seconds; `spike nm48` after `spike-lib nm48`)
-./run-flow.sh sim nm24       # build the 2:4 Verilator simulator (long)
-./run-flow.sh sim nm48       # build the 4:8 Verilator simulator (long)
-./run-flow.sh fair           # the fair benchmark on all chips, once per seed (~15-40 min per run, in parallel)
-./run-flow.sh checks         # all python checks + figures for the newest fair run
-./run-flow.sh split          # preprocessing vs runtime of the newest fair run
-./run-flow.sh area           # chip area from a Yosys synthesis of each simulator's generated Verilog
-./run-flow.sh all            # or the build, spike, sim, fair and checks steps in one go
+./run-flow.sh check              # tools, simulators, branches, python
+./run-flow.sh spike-lib nm24     # build the Gemmini Spike extension in a scratch dir (never installed)
+./run-flow.sh tests              # build the dense tests and nm_sparse_*_24 / _48 / _816
+./run-flow.sh spike nm24         # functional tests on Spike (seconds)
+./run-flow.sh sim nm24           # build a Verilator simulator (long; needs FORCE_REBUILD=1)
+./run-flow.sh pattern nm24       # one chip end to end: Spike stage, then the full Verilator run
+./run-flow.sh pattern-finish nm24 <flow>   # copy back, verify and summarize once the run is done
 ```
 
-**Where results go.** `fair` runs every chip once per value in `SEEDS` (Verilator `RANDOM_SEED`, default
-`"1 2 3"`), at most `PAR` simulations at a time. Each run gets its own folder,
-`verification/runs/fair-<stamp>/`, holding `<chip>.seed<S>.log` (chip = `berkeley`, `sameprog`, `nm24`, `nm48`),
-a copy of the programs that ran (`bin/`), `run.info` (seeds, commits, simulator dates and hashes) and
-`SHA256SUMS`. `rerun` and `bench` write `rerun-<stamp>/` and `bench-<cfg>-<stamp>/` the same way. The python steps
-write their output into `<run>/derived/`, never into the tracked tree. A failed compile, a failed or timed-out
-simulation, or a log without its expected lines stops the step with a non-zero exit; Ctrl-C stops every running
-simulation. `run-flow.sh` blocks sleep while simulations run.
+`pattern` runs the 54 dense tests, the `nm_sparse_*` tests, the NEG asserts and the streaming benchmarks on the
+pattern's chip (plus Berkeley's stock chip where needed), and writes
+`experiments/streaming/investigate/runs/<stamp>-<pat>-flow/summary.md`. Each run folder holds the programs that
+ran, `run.info` (commits, simulator hashes, flags), a job table and `SHA256SUMS`.
 
 **Berkeley's stock simulator.** For the baseline, `GemminiRocketConfig` has to be built from **unmodified**
 Gemmini sources. `./run-flow.sh sim dense` only builds it when gemmini, libgemmini and gemmini-rocc-tests are
 checked out cleanly at Berkeley's base commits (`8c3f9923`, `ea8f7ed`, `7c540b3`); switch back to `sparse-nm`
-afterwards. `FORCE=1` is needed to replace an existing stock simulator. Every simulation runs with
-`BREAK_SIM_PREREQ=1`, so a run never rebuilds a simulator (Chipyard would otherwise rebuild after any Scala
-change). Build the simulators you need first; builds run one at a time.
+afterwards. Every simulation runs with `BREAK_SIM_PREREQ=1`, so a run never rebuilds a simulator.
 
-**Chip area (`area`).** `analysis/area.py` synthesises the `Gemmini` module of each of the three simulators'
-generated Verilog with Yosys to the sky130 HD standard cells (typical corner) and compares the cell area and flop
-counts per block. SRAM macros are left out (they are identical in all three chips). The numbers are pre-layout
-cell area, useful for comparing the chips but not a die size. It needs Yosys (`AREA_YOSYS`) and the liberty file
-(`AREA_LIB`), and writes `analysis/area/area.{csv,md}` and `area-meta.json` (inputs and hashes).
+**Chip area.** `experiments/streaming/area/` synthesizes the `Gemmini` module from each simulator's generated
+Verilog with Yosys and Nangate45 (`synth_area.sh`, then `parse_area.py --compare`).
 
-**Preprocessing vs runtime (`split`).** `analysis/split.py` splits each chip's timed matmul into index issue,
-other issue and drain, sets it against the one-time CPU cost of pruning, compressing and packing the weights
-(`prep_*` lines of `fair_perf`), and works out how many runs it takes to repay that cost. Every number is computed
-per seed and shown as a min-max range in `<run>/derived/split.{csv,md,png}`.
+**Accuracy.** `experiments/accuracy/` (see its README) trains and evaluates the MRPC models. It uses torch,
+transformers and datasets from a separate venv.
 
 **Gotchas:**
 
-- Spike's N:M pattern is fixed at compile time (2:4 by default): `./run-flow.sh spike-lib nm48` builds it for 4:8.
+- Spike's N:M pattern is fixed at compile time: build it with `./run-flow.sh spike-lib <pat>` for each pattern.
 - Chipyard's default `TIMEOUT_CYCLES` (10M) is too short; the script uses 150M.
 - Use `run-binary-fast` with `LOADMEM=1` for timed runs. Plain `run-binary` writes a multi-GB instruction trace.
 
@@ -176,26 +215,12 @@ per seed and shown as a min-max range in `<run>/derived/split.{csv,md,png}`.
 
 | Path | What it is |
 |---|---|
-| `run-flow.sh` | The whole flow in one script: env check → Spike extension → tests → simulators → benchmarks |
-| `verification/` | The benchmark and every check (see below) |
-| `analysis/advanced_visuals.py`, `chart_all_data.py` | Figure scripts for a fair run folder (paper figures; every counter). Output goes to `<run>/derived/figures/` |
-| `analysis/split.py` | Preprocessing vs runtime of a fair run (`./run-flow.sh split`) |
-| `analysis/area.py`, `analysis/area/` | Chip area from Yosys synthesis (`./run-flow.sh area`) and its tracked results |
+| `run-flow.sh` | The whole flow in one script: env check, Spike extension, tests, simulators, benchmarks |
+| `experiments/streaming/` | The streaming benchmark (real layer sizes), its tools, area flow, worklogs and specs |
+| `experiments/streaming/investigate/runs/` | Recorded server runs, one folder each, with checksums |
+| `experiments/streaming/worklogs/` | One worklog per task, and the frozen specs for every ISA or hardware change |
+| `experiments/accuracy/` | BERT MRPC pruning, retraining and int8 evaluation |
+| `verification/` | The older `fair_perf` benchmark and the checking scripts (`verify_all.py`, `cross_check.py`, ...) |
+| `analysis/` | Figure, time-split and (sky130) area scripts |
 | `logs/setup/` | Chipyard setup and build logs |
 | `tools/report-builders/` | Scripts that generate the PDF reports |
-
-### Inside `verification/`
-
-| Path | What it is |
-|---|---|
-| `fair_perf.c` | The fair benchmark: identical lean loops on every chip (`-DDENSE_ONLY` build for Berkeley's) |
-| `verify_all.py` | One command that re-checks a run's results (needs results; see above) |
-| `compare_runs.py` | Checks a run folder, and compares it with a reference run number for number |
-| `nmdata.py` | Shared loader that reads every number straight from the logs |
-| `cross_check.py` | Cross-checks logs, CSVs, re-runs and quoted numbers |
-| `independent_math_check.py` | Sparse math vs. normal math in numpy, with fault injection |
-| `pattern_fidelity.py` | How much of the weight energy 2:4, 4:8, and NVIDIA's paired 4:8 each keep (synthetic weights) |
-| `paper_data.py` | Builds the paper's numbers and chart from a run folder |
-| `bin/` | The old builds of the fair benchmark and the Berkeley dense benchmark (they produced the withdrawn results) |
-| `build/` | Fresh builds from `./run-flow.sh fair-build` (not tracked) |
-| `runs/` | One folder per simulation run (`fair-<stamp>/`, `rerun-<stamp>/`, `bench-<cfg>-<stamp>/`) |
