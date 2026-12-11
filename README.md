@@ -2,8 +2,7 @@
 
 Adding 2:4, 4:8 and 8:16 structured (N:M) sparsity to UC Berkeley's [Gemmini](https://github.com/ucb-bar/gemmini)
 AI accelerator in [Chipyard](https://github.com/ucb-bar/chipyard), and measuring it in cycle-accurate RTL
-simulation (Verilator) against Berkeley's unmodified design. The write-up is a research paper due 15 December 2026.
-
+simulation (Verilator) against Berkeley's unmodified design.
 ## What this accomplishes
 
 In N:M sparsity, every group of M weights keeps only N non-zero values (2 of every 4, 4 of every 8, or 8 of every
@@ -82,27 +81,27 @@ All 72 linear layers in the encoder are pruned, then the model is retrained with
 
 Source: the three `*-flow/summary.md` files above.
 
-**Withdrawn:** the earlier `fair_perf` results (including the 1.44x / 1.36x figures in older drafts) were measured
+**Withdrawn:** the earlier `fair_perf` results (including the 1.44x / 1.36x figures in older versions of this README) were measured
 with different program builds, cold instruction caches and seed-dependent state. Don't cite them. The results above
 replace them.
 
 ## In progress
 
-- **Paper** (due 15 Dec 2026). Abstract, Introduction, Design and Methodology are drafted. Background, Results and
-  Conclusion are still to be written.
+- **Other sparsity algorithms.** Unstructured, channel and block pruning on Berkeley's chip. Speed runs are recorded
+  in `experiments/streaming/results/prune_speed.csv`; the accuracy runs are next.
 - **8-bit integer accuracy.** The calibration fix (max over real tokens, not padding) is done and re-evaluated in
   `experiments/accuracy/reeval/`. Int8 still runs well below fp32: dense scores 73.8%, and the sparse models are
   −2.6 (2:4), +3.3 (4:8) and +2.3 (8:16) points from that, with large seed-to-seed spread. The cause is a few outlier channels in BERT's feed-forward output that a single per-tensor scale
   can't cover (`experiments/streaming/worklogs/accuracy-diag.md`). Choosing and applying a fix is still open.
-- **Area tooling.** The paper's area numbers come from the Nangate45 flow in `experiments/streaming/area/`. The older
+- **Area tooling.** The area numbers above come from the Nangate45 flow in `experiments/streaming/area/`. The older
   `./run-flow.sh area` step (sky130, `analysis/area.py`) has not been switched over yet.
 
-## Future work (not in the paper)
+## Future work
 
-- Comparison against other pruning methods (unstructured, channel and block) on Berkeley's chip. Speed runs are
-  recorded in `experiments/streaming/results/prune_speed.csv`; the accuracy runs have not been done.
-- 25% patterns (1:4, 2:8, 4:16). The hardware supports only N = M/2, and the first accuracy runs underfit at 75%
-  pruning (`accuracy-diag.md`).
+- **Hardware implementation.** Move past simulation: build the sparse design for real hardware (FPGA, place and
+  route) to measure clock speed, power and area after layout.
+- **Lower-density N:M patterns** (1:4, 2:8, 4:16). These need hardware support for N < M/2 and a better retraining
+  recipe (`experiments/streaming/worklogs/accuracy-diag.md`).
 
 ## Credit: what's Berkeley's and what's ours
 
