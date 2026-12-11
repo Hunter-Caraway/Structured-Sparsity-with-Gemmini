@@ -63,7 +63,7 @@ Plan (spec changelog: unstr_dense at f=0.50 only):
 - Output: `experiments/streaming/results/prune_speed.csv` (48 rows, all verified).
 - NEG (temp copies in scratchpad, run folder untouched): (a) edge_block_skip_f25 check line -> MISMATCH: rc=1; (b) small_chan_dense_f50 log deleted: rc=1;
   (c) edge_berkeley_full total line broken: rc=1 (2 errors). No CSV written in any of them.
-- Findings (from the CSV): block_skip is slower than berkeley_full in 13 of 18 non-small-layer cases; only bert_ffn2 f25 (1.17), small f25 (1.09)
+- Findings (from the CSV): block_skip is slower than berkeley_full in 16 of 18 cases (6 layers x 3 fractions); only bert_ffn2 f25 (1.17), small f25 (1.09)
   are faster. chan_dense f25 speedups (3.6-4.5x on large layers) exceed the 4x kept-fraction ideal on bert_ffn1/ffn2/rn50_conv; f75 ones (1.30-1.49) mostly exceed 1.33.
   Not investigated.
 
