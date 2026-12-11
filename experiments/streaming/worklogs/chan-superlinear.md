@@ -54,3 +54,5 @@ Note that "ideal 4x" is a compute ratio; ex_active (not 4) is the fair compute r
 ## RESUME HERE
 Done: steps 1-3, script, verdict. Running: nothing. Findings above. Next (needs user): decide whether to add the
 berkeley_slices control or footprint sweep; README/paper numbers untouched.
+
+## Decision 2026-12-10 (user): option 1. The paper reports both the total-cycle speedup and the ex_active (compute-only) ratio for chan_dense. The part above the ex_active ratio is attributed to the memory system (mechanism unresolved). No new sims (no slices control, no footprint sweep).
