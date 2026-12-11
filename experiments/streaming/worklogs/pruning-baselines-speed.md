@@ -54,9 +54,21 @@ Plan (spec changelog: unstr_dense at f=0.50 only):
 - Finish estimate [E, not measured]: stock ffn1 two-variant job took 44,621 s (`20261123-145434-nm24-srv/jobs.tsv`); one-variant
   jobs here are likely about half, so the longest finish ~6-12 h, whole run ~8-14 h; block_skip may be slower.
 
+## 2026-12-10 step 4: copy back, collect script
+- Copied `~/sinv/runs/20261202-143023-prune-speed-srv` (153 files incl. bin/) to
+  `experiments/streaming/investigate/runs/20261202-143023-prune-speed-srv/` (python3 tarfile over the ssh socket; read-only on server).
+  sha256 of all 153 files on both ends: lists identical (diff empty). `sha256sum -c SHA256SUMS` on the laptop copy: all OK (151 entries).
+- `experiments/streaming/tools/collect_prune_speed.py <run> -o <csv>`: reads jobs.tsv, parses `<mode> total N` and the `-> verified` line per log,
+  speedup = berkeley_full / variant per layer. Exit 1 (no CSV) on missing log, not exactly one total or check line, not verified, job exit != 0, no berkeley_full.
+- Output: `experiments/streaming/results/prune_speed.csv` (48 rows, all verified).
+- NEG (temp copies in scratchpad, run folder untouched): (a) edge_block_skip_f25 check line -> MISMATCH: rc=1; (b) small_chan_dense_f50 log deleted: rc=1;
+  (c) edge_berkeley_full total line broken: rc=1 (2 errors). No CSV written in any of them.
+- Findings (from the CSV): block_skip is slower than berkeley_full in 13 of 18 non-small-layer cases; only bert_ffn2 f25 (1.17), small f25 (1.09)
+  are faster. chan_dense f25 speedups (3.6-4.5x on large layers) exceed the 4x kept-fraction ideal on bert_ffn1/ffn2/rn50_conv; f75 ones (1.30-1.49) mostly exceed 1.33.
+  Not investigated.
+
 ## RESUME HERE
-- Done: all code, Spike pass/NEG/mutant, commit 4653905 on `pruning-baselines` (worktree /home/hunter/gemmini-sparsity-pb), launch.
-- Running: server run `~/sinv/runs/20261202-143023-prune-speed-srv` (48 jobs, 12 at once, STATUS file inside).
-- Not yet seen: any verified cycle count (first logs only at job end; edge/small jobs are last in the queue).
-- Next: when STATUS = ALL_DONE, copy folder to `experiments/streaming/investigate/runs/` with checksums verified, parse
-  `<variant> total` lines (accept only `-> verified`), speedup = berkeley_full / variant per layer (same run). A collect script is still to write.
+- Done: code, Spike tests, commit 4653905; server run finished and copied back with checksums verified; collect script + CSV + NEG tests (step 4).
+- Running: nothing.
+- Findings: see step 4.
+- Next: user decision on the anomalies (block_skip slowdowns, chan_dense above the ideal ratio); plots/paper numbers need user approval.
