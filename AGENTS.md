@@ -1,20 +1,23 @@
 # AGENTS.md: rules for AI agents on the Gemmini N:M sparsity project
 
 ## Project
-Adds 2:4 and 4:8 structured sparsity to UC Berkeley's Gemmini (Chipyard 1.14.0, `1.14.0-36-gbfa5699f`) and
-measures it in Verilator against Berkeley's unmodified ("stock") chip. Output: a research paper due Mon 15 Dec 2026.
-Accuracy of results is the top priority.
+Adds 2:4, 4:8 and 8:16 structured sparsity to UC Berkeley's Gemmini (Chipyard 1.14.0, `1.14.0-36-gbfa5699f`) and
+measures it in Verilator against Berkeley's unmodified ("stock") chip. Accuracy of results is the top priority.
+Current state, open decisions and the autonomy mode are in `docs/plan.md`. Read it first. The user's global playbook
+(`~/.claude/CLAUDE.md`) overrides this file on roles, model choice and git branches. The rules here still bind.
+Chipyard and the forks live on the server (`/home/ai-user/chipyard`). This laptop has no local Chipyard yet
+(`docs/plan.md`, Milestone 0).
 
 | Repo | Path | Branch | Berkeley base |
 |---|---|---|---|
-| This repo (benchmarks, scripts, docs, results) | `~/gemmini-sparsity` | `main` (work on branches) | - |
+| This repo (benchmarks, scripts, docs, results) | `~/.t3/projects/structured-sparsity-with-gemmini` | `main` (work on `t3/...` or `feat/...` branches) | - |
 | Gemmini RTL fork | `~/chipyard/generators/gemmini` | `sparse-nm` | `8c3f9923` |
 | Spike model | `.../gemmini/software/libgemmini` | `sparse-nm` | `ea8f7ed` |
 | Tests and helpers (`gemmini_nm.h`) | `.../gemmini/software/gemmini-rocc-tests` | `sparse-nm` | `7c540b3` |
 
 Key paths: worklogs and specs `experiments/streaming/worklogs/`; recorded runs `experiments/streaming/investigate/runs/`
 and `experiments/streaming/runs/`; tools `experiments/streaming/tools/`. Background: `HANDOFF.md` (removed from the tree; read
-it with `git show e06b436:HANDOFF.md`), `worklogs/fix-a-spec.md` (spad-index-fix), `worklogs/fix-b-spec.md` (sparse-loop-fix, draft).
+it with `git show e06b436:HANDOFF.md`), `worklogs/fix-a-spec.md` (spad-index-fix), `worklogs/fix-b-spec.md` (sparse-loop-fix, FROZEN).
 
 ## Hard rules
 1. Every number in a doc, report or worklog cites the log it came from. No estimates presented as measurements.
@@ -32,7 +35,7 @@ marked `STATUS: FROZEN` before code is written. RTL and Spike implement the same
 spec's changelog with a date.
 
 ## Done means
-- Spike tests pass on 2:4 and 4:8 (Spike built only in a scratch dir, run with `--extlib`; never install it into
+- Spike tests pass on 2:4, 4:8 and 8:16 (Spike built only in a scratch dir, run with `--extlib`; never install it into
   the toolchain or overwrite `gemmini-rocc-tests/build`).
 - Every new check or assert has a negative (NEG) test that triggers it.
 - The new tests fail on a deliberately broken (mutant) build.
@@ -78,7 +81,7 @@ spec's changelog with a date.
 | Old name | Name | Notes |
 |---|---|---|
 | Fix A | `spad-index-fix` | index rows loaded from the scratchpad (funct 26, rd=2). Variant `sparse_fixa` and `fix-a-*.md` names kept where recorded logs use them. |
-| Fix B | `sparse-loop-fix` | sparse mode in the `LOOP_WS` hardware loop. Draft spec. |
+| Fix B | `sparse-loop-fix` | sparse mode in the `LOOP_WS` hardware loop. Spec FROZEN 2026-11-12. |
 
 ## Worklogs and reports
 - One worklog per agent in `experiments/streaming/worklogs/`, updated after every step, so work survives an
@@ -86,4 +89,4 @@ spec's changelog with a date.
 - The README results table and paper numbers change only with user approval.
 - Hand-back report: under 50 lines. Brief overview of what you did, changes as `file:line`, results with log
   paths, anomalies, open questions. No filler.
-- Only the coordinator edits `AGENTS.md` and `CLAUDE.md`, and only with the user's OK.
+- Only the coordinator edits `AGENTS.md` and `CLAUDE.md`. Changes go through a PR the user reviews.

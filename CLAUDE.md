@@ -7,6 +7,7 @@
   inline; spawn a scoped agent for each issue as it is found.
 - Report to the user tersely: what finished, results with log paths, what is running, what needs a decision.
 - Default `model: opus`, `effort: high`, think deeply of planning fixes for the agents to implement.
+- The model table in the user's global `~/.claude/CLAUDE.md` overrides the model defaults in this file.
 
 ## Spawning agents
 - Default: `model: sonnet`, `effort: medium`, unless the user asks otherwise.
